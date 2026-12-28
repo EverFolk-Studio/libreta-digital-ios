@@ -50,7 +50,7 @@ struct HuchaSummaryWidget: Widget {
         }
         .configurationDisplayName("Tesorería · Resumen")
         .description("Liquidez total, balance del mes y próximo cobro. Solo lee un resumen agregado del App Group.")
-        .supportedFamilies([.systemSmall, .systemMedium])
+        .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular, .accessoryCircular])
     }
 }
 
@@ -60,17 +60,31 @@ struct HuchaWidgetEntryView: View {
     @Environment(\.widgetFamily) private var family
     let entry: HuchaWidgetEntry
 
+    private var isAccessory: Bool {
+        family == .accessoryRectangular || family == .accessoryCircular
+    }
+
     var body: some View {
         Group {
             switch family {
             case .systemSmall:
                 SmallWidgetView(entry: entry)
+            case .accessoryRectangular:
+                AccessoryRectangularView(entry: entry)
+            case .accessoryCircular:
+                AccessoryCircularView(entry: entry)
             default:
                 MediumWidgetView(entry: entry)
             }
         }
         .containerBackground(for: .widget) {
-            Color(uiColor: .secondarySystemGroupedBackground)
+            if family == .accessoryCircular {
+                AccessoryWidgetBackground()
+            } else if isAccessory {
+                Color.clear
+            } else {
+                Color(uiColor: .secondarySystemGroupedBackground)
+            }
         }
         .widgetURL(URL(string: "tesoreria://inicio"))
     }
@@ -112,10 +126,22 @@ private enum WidgetFormat {
         formatter.dateFormat = "d MMM"
         return formatter.string(from: date)
     }
+
+    static func compactCurrency(_ amount: Decimal, masked: Bool) -> String {
+        if masked { return "••••" }
+        let formatter = NumberFormatter()
+        formatter.locale = locale
+        formatter.numberStyle = .currency
+        formatter.currencyCode = "EUR"
+        formatter.maximumFractionDigits = 0
+        formatter.minimumFractionDigits = 0
+        return formatter.string(from: NSDecimalNumber(decimal: amount)) ?? "\(amount) €"
+    }
 }
 
 private struct WidgetBrandHeader: View {
     let isDiscreet: Bool
+    var allowsToggle: Bool = false
 
     var body: some View {
         HStack(spacing: 5) {
@@ -126,7 +152,17 @@ private struct WidgetBrandHeader: View {
                 .font(.caption.weight(.bold))
                 .foregroundStyle(.secondary)
             Spacer(minLength: 2)
-            if isDiscreet {
+            if allowsToggle {
+                Button(intent: ToggleWidgetDiscreetIntent()) {
+                    Image(systemName: isDiscreet ? "eye.slash.fill" : "eye.fill")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                        .frame(width: 22, height: 22)
+                        .background(Circle().fill(Color.primary.opacity(0.07)))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(isDiscreet ? "Mostrar cifras" : "Ocultar cifras")
+            } else if isDiscreet {
                 Image(systemName: "eye.slash.fill")
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(.secondary)
@@ -142,7 +178,7 @@ private struct SmallWidgetView: View {
         if let summary = entry.summary {
             let masked = summary.isDiscreet
             VStack(alignment: .leading, spacing: 4) {
-                WidgetBrandHeader(isDiscreet: masked)
+                WidgetBrandHeader(isDiscreet: masked, allowsToggle: true)
 
                 Text("Liquidez total")
                     .font(.caption2)
@@ -188,7 +224,7 @@ private struct MediumWidgetView: View {
             let masked = summary.isDiscreet
             HStack(alignment: .top, spacing: 14) {
                 VStack(alignment: .leading, spacing: 4) {
-                    WidgetBrandHeader(isDiscreet: masked)
+                    WidgetBrandHeader(isDiscreet: masked, allowsToggle: true)
 
                     Text("Liquidez total")
                         .font(.caption2)
@@ -297,6 +333,101 @@ private struct MediumWidgetView: View {
                 .monospacedDigit()
                 .lineLimit(1)
                 .minimumScaleFactor(0.65)
+        }
+    }
+}
+
+// MARK: - Pantalla de bloqueo
+
+private struct AccessoryRectangularView: View {
+    let entry: HuchaWidgetEntry
+
+    var body: some View {
+        if let summary = entry.summary {
+            let masked = summary.isDiscreet
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(spacing: 4) {
+                    Image(systemName: "banknote.fill")
+                    Text("Tesorería")
+                        .font(.caption2.weight(.semibold))
+                    Spacer(minLength: 2)
+                    if masked {
+                        Image(systemName: "eye.slash.fill")
+                    }
+                }
+                .foregroundStyle(.secondary)
+
+                Text(WidgetFormat.currency(summary.totalLiquidity, masked: masked))
+                    .font(.headline.weight(.bold))
+                    .monospacedDigit()
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                    .widgetAccentable()
+
+                if let name = summary.nextSubscriptionName, !name.isEmpty {
+                    Text(nextChargeText(name: name, summary: summary, masked: masked))
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.65)
+                } else {
+                    Text("Sin cobros próximos")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        } else {
+            VStack(alignment: .leading, spacing: 2) {
+                Label("Tesorería", systemImage: "banknote.fill")
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                Text("Abre la app")
+                    .font(.headline.weight(.bold))
+                Text("Conecta un banco o activa el Modo Demo")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    private func nextChargeText(name: String, summary: SharedWidgetSummary, masked: Bool) -> String {
+        let amount = WidgetFormat.currency(summary.nextSubscriptionAmount ?? 0, masked: masked)
+        if let date = summary.nextSubscriptionDate {
+            return "\(name) · \(amount) · \(WidgetFormat.dayMonth(date))"
+        }
+        return "\(name) · \(amount)"
+    }
+}
+
+private struct AccessoryCircularView: View {
+    let entry: HuchaWidgetEntry
+
+    var body: some View {
+        if let summary = entry.summary {
+            let masked = summary.isDiscreet
+            VStack(spacing: 1) {
+                Image(systemName: masked ? "eye.slash.fill" : "banknote.fill")
+                    .font(.caption2.weight(.bold))
+                    .widgetAccentable()
+                Text(WidgetFormat.compactCurrency(summary.totalLiquidity, masked: masked))
+                    .font(.system(size: 12, weight: .bold, design: .rounded))
+                    .monospacedDigit()
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.45)
+            }
+            .padding(.horizontal, 4)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .accessibilityLabel(masked ? "Liquidez oculta" : "Liquidez \(WidgetFormat.currency(summary.totalLiquidity, masked: false))")
+        } else {
+            VStack(spacing: 2) {
+                Image(systemName: "banknote.fill")
+                    .font(.caption2.weight(.bold))
+                Text("Abre")
+                    .font(.caption2.weight(.semibold))
+            }
         }
     }
 }

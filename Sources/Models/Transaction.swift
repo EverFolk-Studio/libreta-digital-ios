@@ -17,6 +17,7 @@ final class Transaction {
     var categoryRaw: String
     var isInternalTransfer: Bool
     var isManualCategory: Bool
+    var isExcludedFromStats: Bool = false
     var statusRaw: String?
     var importedAt: Date
 
@@ -37,6 +38,7 @@ final class Transaction {
         category: TransactionCategory = .other,
         isInternalTransfer: Bool = false,
         isManualCategory: Bool = false,
+        isExcludedFromStats: Bool = false,
         statusRaw: String? = nil,
         importedAt: Date = .now
     ) {
@@ -53,6 +55,7 @@ final class Transaction {
         self.categoryRaw = category.rawValue
         self.isInternalTransfer = isInternalTransfer
         self.isManualCategory = isManualCategory
+        self.isExcludedFromStats = isExcludedFromStats
         self.statusRaw = statusRaw
         self.importedAt = importedAt
     }
@@ -62,8 +65,8 @@ final class Transaction {
         set { categoryRaw = newValue.rawValue }
     }
 
-    var isIncome: Bool { amount > 0 && !isInternalTransfer }
-    var isExpense: Bool { amount < 0 && !isInternalTransfer }
+    var isIncome: Bool { amount > 0 && !isInternalTransfer && !isExcludedFromStats }
+    var isExpense: Bool { amount < 0 && !isInternalTransfer && !isExcludedFromStats }
 
     /// Texto principal del movimiento para listas y búsquedas.
     var displayTitle: String {

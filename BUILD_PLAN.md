@@ -1,8 +1,8 @@
 # Hucha — Plan de Construcción (`BUILD_PLAN.md`)
 
 ## Estado Actual
-- **Fase:** v1 + Previsión de Recibos (`BillForecastEngine`), Categorización Inteligente (`SmartCategorizer`), Logos de Marcas y **Logos Vectoriales de Bancos Españoles** (`BankLogoCatalog` + `BankLogoView`, 21 entidades offline con fallback de monograma) verificados en `iPhone 18 Pro` (73/73 tests pasando, 0 errores, 0 warnings).
-- **Siguiente paso:** Revisar en Simulator con Modo Demo los logos bancarios en tarjetas Wallet, pills de Inicio, Préstamos y Ajustes/wizard; en dispositivo real con iOS 26+ comprobar Apple Intelligence.
+- **Fase:** **Tesorería v1.0.0 (build 21)** con exclusión de gastos reembolsados, comparativa mensual, feedback de sync, notificaciones locales, widget interactivo + Pantalla de Bloqueo, Siri/Atajos y backup automático verificado en `iPhone 18 Pro` (91/91 tests pasando, 0 errores, 0 warnings).
+- **Siguiente paso:** Probar en dispositivo real las notificaciones locales, botón interactivo del widget, Pantalla de Bloqueo, atajos de Siri y backup en Archivos/iCloud Drive.
 - **Plataforma:** iOS 17+ (Swift 6 / SwiftUI / SwiftData / WidgetKit), 100 % local en iPhone.
 - **Marca visible:** Nombre de app, textos de UI y widget actualizados a **Tesorería**; identificadores internos (`Tesoreria`, bundle, App Group, URL scheme `tesoreria://callback`) intactos.
 
@@ -21,7 +21,7 @@
 - `Sources/UI/` — `Components`, `HuchaFormat`, `Theme`, `WalletBankCard`, `BrandLogoCatalog` (40 marcas + normalización), `BrandLogoView` (logos vectoriales offline + fallback), `BankLogoCatalog` (21 bancos ES + normalización ASPSP), `BankLogoView` (logos bancarios vectoriales offline + monograma/`building.columns.fill`).
 - `HuchaTests/BankLogoCatalogTests.swift` — 7 tests Swift Testing de reconocimiento de variantes bancarias, normalización, monogramas y rechazo de regionales no incluidos.
 - `HuchaWidget/` — Extensión WidgetKit (`systemSmall` y `systemMedium`) con App Group.
-- `HuchaTests/` — 66 tests unitarios con Swift Testing (incluye `BillForecastEngineTests`, `SmartCategorizerTests` y `BrandLogoCatalogTests`).
+- `HuchaTests/` — 91 tests unitarios con Swift Testing (incluye `LaunchV100Tests` para estadísticas, comparativa, notificaciones y backup automático).
 
 ---
 
@@ -79,3 +79,13 @@
 - [x] Crear `BankLogoView` vectorial 100 % offline con `Canvas`/`Path`/tipografía, colores corporativos y fallback limpio por monograma o `building.columns.fill`.
 - [x] Integrar `BankLogoView` en `WalletBankCard` (cabecera), `HomeView` (pills de banco y próxima cuota), `LoansView` (tarjeta, resumen y editor), `SettingsView` (bancos conectados) y wizard Enable Banking (`country=ES`).
 - [x] Añadir `BankLogoCatalogTests` (7 tests) y verificar build + tests en `iPhone 18 Pro` (73/73 en verde, 0 errores, 0 warnings).
+
+### Fase 10: Lanzamiento Tesorería v1.0.0 (build 21)
+- [x] `Transaction.isExcludedFromStats` + toggle en detalle de movimiento y etiqueta «Excluido» en filas; excluido de `FinancialAnalytics`.
+- [x] `FinancialAnalytics.monthComparison` + comparativa y chips de top categorías en Inicio.
+- [x] Botón de sincronización con spinner en Inicio y banner temporal de resultado (3,5 s).
+- [x] `NotificationService` (consentimientos, cobros ≥ 15 €, presupuestos 80 %/100 %) + ajuste y reprogramación tras sync.
+- [x] `ToggleWidgetDiscreetIntent` interactivo, familias `accessoryRectangular` y `accessoryCircular` en el widget.
+- [x] `GetLiquidityIntent`, `SyncBanksIntent` y `TesoreriaShortcuts` para Siri/Atajos.
+- [x] Backup automático diario (`tesoreria-autobackup.json`) en iCloud Drive o `Documents/Backups`, toggle y fecha en Ajustes; `UIFileSharingEnabled` y `LSSupportsOpeningDocumentsInPlace`.
+- [x] `LaunchV100Tests` y verificación final: 91/91 tests en verde, 0 errores, 0 warnings (`MARKETING_VERSION 1.0.0`, `CURRENT_PROJECT_VERSION 21`).

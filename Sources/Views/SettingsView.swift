@@ -31,6 +31,7 @@ struct SettingsView: View {
     @State private var backupDocument: BackupJSONDocument?
     @State private var csvDocument: TransactionsCSVDocument?
     @State private var exportFileName = "hucha-backup"
+    @State private var lastAutoBackupDate: Date?
 
     private var hasDemoConnections: Bool {
         connections.contains { $0.isDemo }
@@ -66,6 +67,7 @@ struct SettingsView: View {
             }
             .onAppear {
                 viewModel.loadCredentials(keychain: appState.keychain)
+                lastAutoBackupDate = appState.backupService.lastAutoBackupDate
             }
             .sheet(isPresented: $isShowingWizard) {
                 EnableBankingWizardView(viewModel: viewModel, initialSearch: wizardInitialSearch)
@@ -167,6 +169,9 @@ struct SettingsView: View {
             Toggle(isOn: widgetDiscreetBinding) {
                 Label("Modo discreto en el widget", systemImage: "rectangle.dashed")
             }
+            Toggle(isOn: notificationsBinding) {
+                Label("Notificaciones locales", systemImage: "bell.badge.fill")
+            }
         } header: {
             Text("Privacidad y seguridad")
         } footer: {
@@ -175,7 +180,7 @@ struct SettingsView: View {
     }
 
     private var biometricFootnote: String {
-        var text = "El modo discreto oculta todas las cifras de la app; el botón del ojo en Inicio lo activa o desactiva al instante. El widget tiene su propio interruptor."
+        var text = "El modo discreto oculta todas las cifras de la app; el botón del ojo en Inicio lo activa o desactiva al instante. El widget tiene su propio interruptor. Las notificaciones locales avisan de consentimientos próximos a caducar, cobros importantes y presupuestos al 80 % o 100 %."
         if !appState.biometricService.isBiometricAvailable {
             text += " No se ha detectado biometría inscrita en este dispositivo: el bloqueo usará el código del iPhone si está configurado."
         }
@@ -207,6 +212,55 @@ struct SettingsView: View {
             set: { newValue in
                 appState.isWidgetDiscreet = newValue
                 appState.syncCoordinator.refreshWidgetSummary(context: modelContext, isDiscreet: newValue)
+            }
+        )
+    }
+
+    private var notificationsBinding: Binding<Bool> {
+        Binding(
+            get: { appState.notificationsEnabled },
+            set: { newValue in
+                appState.notificationsEnabled = newValue
+                Task { @MainActor in
+                    if newValue {
+                        let granted = await appState.notificationService.requestAuthorization()
+                        guard granted else {
+                            appState.notificationsEnabled = false
+                            viewModel.errorMessage = "No se ha concedido permiso para notificaciones. Actívalo en Ajustes de iOS > Tesorería > Notificaciones."
+                            await appState.notificationService.rescheduleFromContext(
+                                context: modelContext,
+                                enabled: false
+                            )
+                            return
+                        }
+                    }
+                    await appState.notificationService.rescheduleFromContext(
+                        context: modelContext,
+                        enabled: appState.notificationsEnabled
+                    )
+                }
+            }
+        )
+    }
+
+    private var autoBackupBinding: Binding<Bool> {
+        Binding(
+            get: { appState.autoBackupEnabled },
+            set: { newValue in
+                appState.autoBackupEnabled = newValue
+                guard newValue else { return }
+                do {
+                    let url = try appState.backupService.performAutoBackupIfNeeded(
+                        context: modelContext,
+                        force: true
+                    )
+                    lastAutoBackupDate = appState.backupService.lastAutoBackupDate
+                    if let url {
+                        viewModel.infoMessage = "Backup automático guardado como «\(url.lastPathComponent)»."
+                    }
+                } catch {
+                    viewModel.errorMessage = "No se pudo crear el backup automático: \(error.localizedDescription)"
+                }
             }
         )
     }
@@ -416,6 +470,14 @@ struct SettingsView: View {
 
     private var backupSection: some View {
         Section {
+            Toggle(isOn: autoBackupBinding) {
+                Label("Backup automático diario", systemImage: "clock.arrow.circlepath")
+            }
+            LabeledContent("Último backup automático") {
+                Text(lastAutoBackupDate.map { "\(HuchaFormat.dayMonthYear($0)), \(HuchaFormat.time($0))" } ?? "Todavía no hay")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
             Button {
                 prepareBackupExport()
             } label: {
@@ -434,7 +496,7 @@ struct SettingsView: View {
         } header: {
             Text("Backup local")
         } footer: {
-            Text("El JSON incluye reglas de categorización, presupuestos y préstamos manuales. El CSV incluye todos los movimientos con fecha, comercio, importe, categoría, cuenta y banco. Se guardan donde tú elijas dentro de Archivos.")
+            Text("El backup automático guarda «tesoreria-autobackup.json» una vez al día en iCloud Drive o, si no está disponible, en Documentos/Backups (visible en la app Archivos). El JSON incluye reglas de categorización, presupuestos y préstamos manuales. El CSV incluye todos los movimientos con fecha, comercio, importe, categoría, cuenta y banco. Se guardan donde tú elijas dentro de Archivos.")
         }
     }
 
@@ -496,7 +558,7 @@ struct SettingsView: View {
 
     private var aboutSection: some View {
         Section {
-            LabeledContent("Versión", value: "1.0 (1)")
+            LabeledContent("Versión", value: "1.0.0 (21)")
             LabeledContent("Modo de acceso", value: "Solo lectura (AISP)")
             LabeledContent("Servidor propio", value: "Ninguno")
             LabeledContent("Datos", value: "Solo en este iPhone")

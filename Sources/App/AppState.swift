@@ -50,6 +50,22 @@ final class AppState {
         }
     }
 
+    /// Notificaciones locales (consentimientos, cobros importantes y presupuestos).
+    var notificationsEnabled: Bool {
+        didSet {
+            guard oldValue != notificationsEnabled else { return }
+            UserDefaults.standard.set(notificationsEnabled, forKey: AppStorageKeys.notificationsEnabled)
+        }
+    }
+
+    /// Backup automático diario en iCloud Drive o, si no está disponible, en Documentos/Backups.
+    var autoBackupEnabled: Bool {
+        didSet {
+            guard oldValue != autoBackupEnabled else { return }
+            UserDefaults.standard.set(autoBackupEnabled, forKey: AppStorageKeys.autoBackupEnabled)
+        }
+    }
+
     var isLocked: Bool = false
 
     // MARK: - Servicios
@@ -59,22 +75,28 @@ final class AppState {
     @ObservationIgnored let authSessionManager: BankAuthSessionManager
     @ObservationIgnored let callbackRouter: AuthCallbackRouter
     @ObservationIgnored let backupService: BackupService
+    @ObservationIgnored let notificationService: NotificationService
     let syncCoordinator: SyncCoordinator
 
     init(keychain: KeychainService = KeychainService()) {
         let defaults = UserDefaults.standard
         self.keychain = keychain
         self.isDiscreetMode = defaults.bool(forKey: AppStorageKeys.discreetMode)
-        self.isWidgetDiscreet = defaults.object(forKey: AppStorageKeys.widgetDiscreet) as? Bool ?? false
+        self.isWidgetDiscreet = SharedWidgetStore.load()?.isDiscreet
+            ?? defaults.object(forKey: AppStorageKeys.widgetDiscreet) as? Bool
+            ?? false
         self.biometricEnabled = defaults.bool(forKey: AppStorageKeys.biometricEnabled)
         self.isDemoModeEnabled = defaults.bool(forKey: AppStorageKeys.demoModeEnabled)
         self.enableAICategorization = defaults.object(forKey: AppStorageKeys.enableAICategorization) as? Bool
             ?? SmartCategorizer.defaultAIEnabled
+        self.notificationsEnabled = defaults.bool(forKey: AppStorageKeys.notificationsEnabled)
+        self.autoBackupEnabled = defaults.object(forKey: AppStorageKeys.autoBackupEnabled) as? Bool ?? true
         self.syncCoordinator = SyncCoordinator(keychain: keychain)
         self.biometricService = BiometricAuthService()
         self.authSessionManager = BankAuthSessionManager()
         self.callbackRouter = AuthCallbackRouter()
         self.backupService = BackupService()
+        self.notificationService = NotificationService.shared
         self.isLocked = defaults.bool(forKey: AppStorageKeys.biometricEnabled)
     }
 

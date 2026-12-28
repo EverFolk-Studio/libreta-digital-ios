@@ -8,4 +8,8 @@ enum AppStorageKeys {
     static let demoModeEnabled = "tesoreria.settings.demoMode"
     static let defaultRulesSeeded = "tesoreria.settings.defaultRulesSeeded"
     static let enableAICategorization = "tesoreria.settings.enableAICategorization"
+    static let notificationsEnabled = "tesoreria.settings.notificationsEnabled"
+    static let autoBackupEnabled = "tesoreria.settings.autoBackupEnabled"
+    static let lastAutoBackupDate = "tesoreria.backup.lastAutoDate"
+    static let pendingSyncFromShortcut = "tesoreria.shortcut.pendingSync"
 }

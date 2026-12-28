@@ -379,6 +379,7 @@ struct TransactionDetailView: View {
                 VStack(spacing: 16) {
                     headerCard
                     detailsCard
+                    statsExclusionCard
                     categoryEditorCard
                 }
                 .padding(.horizontal, 16)
@@ -483,6 +484,35 @@ struct TransactionDetailView: View {
                 .multilineTextAlignment(.leading)
                 .textSelection(.enabled)
         }
+    }
+
+    // MARK: Exclusión de estadísticas
+
+    private var isExcludedFromStatsBinding: Binding<Bool> {
+        Binding(
+            get: { transaction.isExcludedFromStats },
+            set: { newValue in
+                transaction.isExcludedFromStats = newValue
+                try? modelContext.save()
+                appState.syncCoordinator.refreshWidgetSummary(
+                    context: modelContext,
+                    isDiscreet: appState.isWidgetDiscreet
+                )
+            }
+        )
+    }
+
+    private var statsExclusionCard: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Toggle(isOn: isExcludedFromStatsBinding) {
+                Label("Excluir de estadísticas", systemImage: "eye.slash")
+                    .font(.subheadline.weight(.medium))
+            }
+            Text("Útil para gastos compartidos o reembolsados por Bizum: no sumará en ingresos, gastos, presupuestos ni comparativas.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .huchaCard()
     }
 
     // MARK: Recategorización

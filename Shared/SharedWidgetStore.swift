@@ -36,4 +36,13 @@ enum SharedWidgetStore {
     static func clear() {
         defaults().removeObject(forKey: summaryKey)
     }
+
+    /// Alterna el modo discreto del widget y devuelve el nuevo estado.
+    @discardableResult
+    static func toggleDiscreet() -> Bool {
+        var summary = load() ?? .empty
+        summary.isDiscreet.toggle()
+        save(summary)
+        return summary.isDiscreet
+    }
 }

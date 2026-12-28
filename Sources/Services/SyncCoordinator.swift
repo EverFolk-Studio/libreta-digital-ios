@@ -102,7 +102,28 @@ final class SyncCoordinator {
         lastError = errors.isEmpty ? nil : errors.joined(separator: "\n")
         lastNewTransactionsCount = newCount
         refreshWidgetSummary(context: context)
+        await refreshNotificationsIfEnabled(context: context, now: referenceDate)
+        performAutoBackupIfEnabled(context: context, now: referenceDate)
         return newCount
+    }
+
+    // MARK: - Alertas locales y backup automático
+
+    private func refreshNotificationsIfEnabled(context: ModelContext, now: Date) async {
+        let enabled = UserDefaults.standard.bool(forKey: AppStorageKeys.notificationsEnabled)
+        guard enabled else { return }
+        await NotificationService.shared.rescheduleFromContext(
+            context: context,
+            enabled: true,
+            now: now
+        )
+    }
+
+    private func performAutoBackupIfEnabled(context: ModelContext, now: Date) {
+        let defaults = UserDefaults.standard
+        let enabled = defaults.object(forKey: AppStorageKeys.autoBackupEnabled) as? Bool ?? true
+        guard enabled else { return }
+        _ = try? BackupService().performAutoBackupIfNeeded(context: context, now: now)
     }
 
     // MARK: - Enable Banking
@@ -275,7 +296,9 @@ final class SyncCoordinator {
                 .filter { !$0.isDismissed }
                 .sorted { $0.nextChargeDate < $1.nextChargeDate }
                 .first
-            let discreet = isDiscreet ?? UserDefaults.standard.bool(forKey: AppStorageKeys.widgetDiscreet)
+            let discreet = isDiscreet
+                ?? SharedWidgetStore.load()?.isDiscreet
+                ?? UserDefaults.standard.bool(forKey: AppStorageKeys.widgetDiscreet)
 
             let summary = SharedWidgetSummary(
                 totalLiquidity: liquidity,

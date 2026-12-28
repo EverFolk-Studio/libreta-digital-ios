@@ -32,6 +32,17 @@ struct MonthlyTotal: Sendable, Equatable, Identifiable {
     var net: Decimal { income - expenses }
 }
 
+/// Comparativa del mes actual frente al anterior.
+/// `expenseDelta` es positivo si este mes se gasta más que el mes pasado.
+/// `expenseDeltaPercent` es una fracción (0,12 = +12 %) o `nil` si el mes anterior no tuvo gasto.
+struct MonthComparison: Sendable, Equatable {
+    let current: MonthSummary
+    let previous: MonthSummary
+    let expenseDelta: Decimal
+    let expenseDeltaPercent: Double?
+    let topCategories: [CategorySpend]
+}
+
 /// Cálculos agregados de liquidez, ingresos, gastos y evolución mensual.
 /// Excluye traspasos internos y movimientos de cuentas de préstamo para no duplicar.
 @MainActor
@@ -50,6 +61,7 @@ enum FinancialAnalytics {
     /// Un movimiento computa en ingresos/gastos si no es traspaso interno, no es cero
     /// y no pertenece a una cuenta de préstamo (cuya deuda se gestiona en el apartado Préstamos).
     static func isCountable(_ transaction: Transaction) -> Bool {
+        guard !transaction.isExcludedFromStats else { return false }
         guard !transaction.isInternalTransfer, transaction.amount != 0 else { return false }
         if let account = transaction.account, account.kind == .loan {
             return false
@@ -123,6 +135,33 @@ enum FinancialAnalytics {
             result.append(MonthlyTotal(monthStart: month, income: summary.income, expenses: summary.expenses))
         }
         return result
+    }
+
+    /// Comparativa del gasto del mes indicado frente al mes anterior, con las 3 categorías
+    /// con mayor gasto del mes actual.
+    static func monthComparison(
+        transactions: [Transaction],
+        month: Date = .now,
+        calendar: Calendar = .current
+    ) -> MonthComparison {
+        let current = monthSummary(transactions: transactions, month: month, calendar: calendar)
+        let previousMonth = calendar.date(byAdding: .month, value: -1, to: month) ?? month
+        let previous = monthSummary(transactions: transactions, month: previousMonth, calendar: calendar)
+        let delta = (current.expenses - previous.expenses).roundedMoney()
+        let percent: Double?
+        if previous.expenses > 0 {
+            percent = delta.doubleValue / previous.expenses.doubleValue
+        } else {
+            percent = nil
+        }
+        let topCategories = Array(spendingByCategory(transactions: transactions, month: month, calendar: calendar).prefix(3))
+        return MonthComparison(
+            current: current,
+            previous: previous,
+            expenseDelta: delta,
+            expenseDeltaPercent: percent,
+            topCategories: topCategories
+        )
     }
 
     static func monthStart(for date: Date, calendar: Calendar = .current) -> Date {

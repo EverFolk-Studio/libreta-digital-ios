@@ -89,6 +89,15 @@ struct TransactionRow: View {
                         .padding(.vertical, 2)
                         .background(Capsule().fill(Color.secondary.opacity(0.12)))
                 }
+                if transaction.isExcludedFromStats {
+                    Label("Excluido", systemImage: "eye.slash")
+                        .font(.caption2.weight(.medium))
+                        .foregroundStyle(.secondary)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 2)
+                        .background(Capsule().fill(Color.secondary.opacity(0.12)))
+                        .accessibilityLabel("Excluido de estadísticas")
+                }
             }
 
             Spacer(minLength: 8)

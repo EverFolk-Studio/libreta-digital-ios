@@ -17,6 +17,8 @@ struct HomeView: View {
 
     @State private var viewModel = HomeViewModel()
     @State private var actionErrorMessage: String?
+    @State private var syncBannerText: String?
+    @State private var hideSyncBannerTask: Task<Void, Never>?
     @State private var showCustomAliasEditor = false
     @State private var aliasEditorAccount: BankAccount?
     @State private var aliasEditorCustomAlias: String = ""
@@ -28,6 +30,11 @@ struct HomeView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 16) {
+                    if let syncBannerText {
+                        MessageBanner(text: syncBannerText, style: .info)
+                            .transition(.move(edge: .top).combined(with: .opacity))
+                    }
+
                     liquidityHeader
 
                     if let actionErrorMessage {
@@ -54,6 +61,22 @@ struct HomeView: View {
             .background(Color.huchaBackground)
             .navigationTitle("Inicio")
             .settingsToolbar(isShowingSettings: $isShowingSettings)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        Task { await syncNow() }
+                    } label: {
+                        if appState.syncCoordinator.isSyncing {
+                            ProgressView()
+                                .controlSize(.small)
+                        } else {
+                            Image(systemName: "arrow.clockwise")
+                        }
+                    }
+                    .disabled(appState.syncCoordinator.isSyncing)
+                    .accessibilityLabel(appState.syncCoordinator.isSyncing ? "Sincronizando" : "Sincronizar ahora")
+                }
+            }
             .refreshable {
                 await syncNow()
             }
@@ -123,7 +146,8 @@ struct HomeView: View {
     // MARK: - Balance del mes
 
     private var monthBalanceCard: some View {
-        let summary = FinancialAnalytics.monthSummary(transactions: transactions, month: .now)
+        let comparison = FinancialAnalytics.monthComparison(transactions: transactions, month: .now)
+        let summary = comparison.current
         return VStack(alignment: .leading, spacing: 12) {
             SectionHeader(
                 title: "Balance de \(HuchaFormat.monthYear(.now))",
@@ -153,6 +177,31 @@ struct HomeView: View {
                     showSign: true
                 )
             }
+            if let descriptor = monthComparisonDescriptor(comparison) {
+                HStack(spacing: 6) {
+                    Image(systemName: descriptor.symbol)
+                        .foregroundStyle(descriptor.tint)
+                    Text(descriptor.text)
+                        .foregroundStyle(.secondary)
+                        .monospacedDigit()
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.85)
+                }
+                .font(.caption.weight(.medium))
+                .accessibilityElement(children: .combine)
+            }
+            if !comparison.topCategories.isEmpty {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Dónde más has gastado")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                    HStack(spacing: 6) {
+                        ForEach(comparison.topCategories.prefix(3)) { spend in
+                            topCategoryChip(spend)
+                        }
+                    }
+                }
+            }
             if summary.income > 0 && !isDiscreet {
                 HStack(spacing: 6) {
                     Image(systemName: "chart.bar.fill")
@@ -164,6 +213,59 @@ struct HomeView: View {
             }
         }
         .huchaCard()
+    }
+
+    private func monthComparisonDescriptor(_ comparison: MonthComparison) -> (symbol: String, tint: Color, text: String)? {
+        let delta = comparison.expenseDelta
+        if delta < 0 {
+            let symbol = "arrow.down.right.circle.fill"
+            if let percent = comparison.expenseDeltaPercent {
+                return (symbol, .huchaIncome, "\(HuchaFormat.percent(abs(percent))) menos de gasto que el mes pasado")
+            }
+            let amount = HuchaFormat.currency(delta.absoluteValue, masked: isDiscreet)
+            return (symbol, .huchaIncome, "\(amount) menos de gasto que el mes pasado")
+        }
+        if delta > 0 {
+            let symbol = "arrow.up.right.circle.fill"
+            let amount = HuchaFormat.currency(delta, showSign: true, masked: isDiscreet)
+            if let percent = comparison.expenseDeltaPercent {
+                return (symbol, .huchaWarning, "\(amount) vs mes pasado (+\(HuchaFormat.percent(percent)))")
+            }
+            return (symbol, .huchaWarning, "\(amount) vs mes pasado")
+        }
+        if comparison.current.expenses == 0 && comparison.previous.expenses == 0 {
+            return nil
+        }
+        return ("equal.circle.fill", .secondary, "Mismo gasto que el mes pasado")
+    }
+
+    private func topCategoryChip(_ spend: CategorySpend) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            HStack(spacing: 3) {
+                Image(systemName: spend.category.systemImage)
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(CategoryPalette.color(for: spend.category))
+                Text(spend.category.displayName)
+                    .font(.caption2.weight(.medium))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.65)
+            }
+            Text(HuchaFormat.currency(spend.amount, masked: isDiscreet))
+                .font(.caption.weight(.bold))
+                .monospacedDigit()
+                .foregroundStyle(.primary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.65)
+        }
+        .padding(.horizontal, 8)
+        .padding(.vertical, 6)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .fill(Color.huchaTertiarySurface)
+        )
+        .accessibilityElement(children: .combine)
     }
 
     private func monthMetric(
@@ -572,10 +674,32 @@ struct HomeView: View {
 
     private func syncNow() async {
         actionErrorMessage = nil
-        await appState.syncCoordinator.syncAll(context: modelContext, reason: .manual)
+        let added = await appState.syncCoordinator.syncAll(context: modelContext, reason: .manual)
         appState.syncCoordinator.refreshWidgetSummary(context: modelContext, isDiscreet: appState.isWidgetDiscreet)
         if let error = appState.syncCoordinator.lastError {
             actionErrorMessage = error
+        } else {
+            showTransientSyncBanner(added: added)
+        }
+    }
+
+    private func showTransientSyncBanner(added: Int) {
+        hideSyncBannerTask?.cancel()
+        let text: String
+        if added > 0 {
+            text = added == 1 ? "Actualizado · 1 movimiento nuevo" : "Actualizado · \(added) movimientos nuevos"
+        } else {
+            text = "Todo al día · Sin movimientos nuevos"
+        }
+        withAnimation(.snappy(duration: 0.2)) {
+            syncBannerText = text
+        }
+        hideSyncBannerTask = Task { @MainActor in
+            try? await Task.sleep(for: .seconds(3.5))
+            guard !Task.isCancelled else { return }
+            withAnimation(.snappy(duration: 0.2)) {
+                syncBannerText = nil
+            }
         }
     }
 

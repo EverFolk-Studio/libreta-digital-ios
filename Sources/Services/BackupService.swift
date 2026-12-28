@@ -78,6 +78,59 @@ enum BackupError: LocalizedError {
 /// y movimientos en CSV. Todo ocurre en el dispositivo.
 @MainActor
 final class BackupService {
+    static let autoBackupFileName = "tesoreria-autobackup.json"
+    static let autoBackupDirectoryName = "Backups"
+    static let autoBackupMinimumInterval: TimeInterval = 24 * 60 * 60
+
+    private let defaults: UserDefaults
+    private let fileManager: FileManager
+
+    init(defaults: UserDefaults = .standard, fileManager: FileManager = .default) {
+        self.defaults = defaults
+        self.fileManager = fileManager
+    }
+
+    /// Fecha del último backup automático guardado en preferencias locales.
+    var lastAutoBackupDate: Date? {
+        defaults.object(forKey: AppStorageKeys.lastAutoBackupDate) as? Date
+    }
+
+    // MARK: Backup automático diario
+
+    /// Exporta `tesoreria-autobackup.json` si nunca se ha hecho o si han pasado >= 24 h.
+    /// Prefiere iCloud Drive (`Documents` del contenedor ubiquo) y, si no está disponible,
+    /// guarda en `Documents/Backups/` (visible en la app Archivos).
+    /// Devuelve la URL escrita o `nil` si todavía no toca hacer backup.
+    @discardableResult
+    func performAutoBackupIfNeeded(
+        context: ModelContext,
+        now: Date = .now,
+        force: Bool = false,
+        directoryOverride: URL? = nil
+    ) throws -> URL? {
+        if !force, let last = lastAutoBackupDate, now >= last,
+           now.timeIntervalSince(last) < Self.autoBackupMinimumInterval {
+            return nil
+        }
+        let data = try exportJSON(context: context, now: now)
+        let directory = try resolveAutoBackupDirectory(override: directoryOverride)
+        try fileManager.createDirectory(at: directory, withIntermediateDirectories: true)
+        let url = directory.appendingPathComponent(Self.autoBackupFileName, isDirectory: false)
+        try data.write(to: url, options: [.atomic])
+        defaults.set(now, forKey: AppStorageKeys.lastAutoBackupDate)
+        return url
+    }
+
+    private func resolveAutoBackupDirectory(override: URL?) throws -> URL {
+        if let override { return override }
+        if let ubiquity = fileManager.url(forUbiquityContainerIdentifier: nil) {
+            return ubiquity.appendingPathComponent("Documents", isDirectory: true)
+        }
+        guard let documents = fileManager.urls(for: .documentDirectory, in: .userDomainMask).first else {
+            throw CocoaError(.fileNoSuchFile)
+        }
+        return documents.appendingPathComponent(Self.autoBackupDirectoryName, isDirectory: true)
+    }
 
     // MARK: JSON
 

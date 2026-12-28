@@ -75,7 +75,7 @@ struct RootView: View {
             case .inactive:
                 break
             case .active:
-                break
+                Task { await handlePendingShortcutSyncIfNeeded() }
             @unknown default:
                 break
             }
@@ -98,13 +98,37 @@ struct RootView: View {
 
         let connections = (try? modelContext.fetch(FetchDescriptor<BankConnection>())) ?? []
         let hasSyncableReal = connections.contains { !$0.isDemo && !$0.isRevoked && $0.canSync }
+        let pendingShortcutSync = consumePendingShortcutSyncFlag()
 
-        if hasSyncableReal {
+        if hasSyncableReal || pendingShortcutSync {
             await appState.syncCoordinator.syncAll(context: modelContext, reason: .launch)
         } else {
             // Sin red: asegura que el widget tenga el último resumen local (incluido el modo demo).
             appState.syncCoordinator.refreshWidgetSummary(context: modelContext, isDiscreet: appState.isWidgetDiscreet)
         }
+
+        await appState.notificationService.rescheduleFromContext(
+            context: modelContext,
+            enabled: appState.notificationsEnabled
+        )
+
+        if appState.autoBackupEnabled {
+            _ = try? appState.backupService.performAutoBackupIfNeeded(context: modelContext)
+        }
+    }
+
+    /// Si Siri/Atajos dejó la marca de sincronizar, la consume y lanza una sincronización manual.
+    private func handlePendingShortcutSyncIfNeeded() async {
+        guard consumePendingShortcutSyncFlag() else { return }
+        await appState.syncCoordinator.syncAll(context: modelContext, reason: .manual)
+        appState.syncCoordinator.refreshWidgetSummary(context: modelContext, isDiscreet: appState.isWidgetDiscreet)
+    }
+
+    private func consumePendingShortcutSyncFlag() -> Bool {
+        let defaults = UserDefaults.standard
+        guard defaults.bool(forKey: AppStorageKeys.pendingSyncFromShortcut) else { return false }
+        defaults.set(false, forKey: AppStorageKeys.pendingSyncFromShortcut)
+        return true
     }
 }
 
