@@ -121,9 +121,9 @@ final class AppState {
         return success
     }
 
-    // MARK: - Callbacks OAuth (tesoreria://callback)
+    // MARK: - Callbacks OAuth (libretadigital://callback)
 
-    /// Punto de entrada de `onOpenURL`. Acepta `tesoreria://callback?...`.
+    /// Punto de entrada de `onOpenURL`. Acepta `libretadigital://callback?...`.
     @discardableResult
     func handleIncomingURL(_ url: URL) -> Bool {
         guard BankAuthSessionManager.isValidCallbackURL(url) else { return false }

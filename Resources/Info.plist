@@ -4,12 +4,12 @@
 <dict>
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
-		<string>es.everfolkstudio.Tesoreria.refresh</string>
+		<string>es.everfolkstudio.LibretaDigital.refresh</string>
 	</array>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>es</string>
 	<key>CFBundleDisplayName</key>
-	<string>Tesorería</string>
+	<string>Libreta Digital</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -28,10 +28,10 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLName</key>
-			<string>es.everfolkstudio.Tesoreria</string>
+			<string>es.everfolkstudio.LibretaDigital</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>tesoreria</string>
+				<string>libretadigital</string>
 			</array>
 		</dict>
 	</array>
@@ -42,7 +42,7 @@
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<true/>
 	<key>NSFaceIDUsageDescription</key>
-	<string>Tesorería usa Face ID para desbloquear tus datos financieros sin salir del dispositivo.</string>
+	<string>Libreta Digital usa Face ID para desbloquear tus datos financieros sin salir del dispositivo.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>

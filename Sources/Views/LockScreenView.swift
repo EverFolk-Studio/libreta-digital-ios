@@ -17,7 +17,7 @@ struct LockScreenView: View {
                     .background(Circle().fill(Color.huchaAccent.opacity(0.12)))
 
                 VStack(spacing: 6) {
-                    Text("Tesorería está bloqueada")
+                    Text("Libreta Digital está bloqueada")
                         .font(.title2.weight(.bold))
                     Text("Usa \(appState.biometricService.biometryDisplayName) o el código de tu iPhone para ver tus finanzas.")
                         .font(.subheadline)

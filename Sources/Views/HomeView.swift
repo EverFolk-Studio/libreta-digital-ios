@@ -425,7 +425,7 @@ struct HomeView: View {
             EmptyStateView(
                 systemImage: "building.columns",
                 title: "Aún no hay bancos conectados",
-                message: "Conecta tu banco en modo solo lectura con Enable Banking o explora Tesorería con datos de ejemplo españoles."
+                message: "Conecta tu banco en modo solo lectura con Enable Banking o explora Libreta Digital con datos de ejemplo españoles."
             )
             VStack(spacing: 10) {
                 Button {

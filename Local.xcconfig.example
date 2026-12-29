@@ -5,4 +5,4 @@
 DEVELOPMENT_TEAM = YOUR_TEAM_ID
 
 // Bundle ID base. El widget usará este mismo valor con sufijo .widget.
-TESORERIA_BUNDLE_ID = es.everfolkstudio.Tesoreria
+LIBRETA_BUNDLE_ID = com.yourname.libretadigital

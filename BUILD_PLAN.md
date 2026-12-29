@@ -1,10 +1,10 @@
 # Hucha — Plan de Construcción (`BUILD_PLAN.md`)
 
 ## Estado Actual
-- **Fase:** **Tesorería v1.0.0 (build 21)** con exclusión de gastos reembolsados, comparativa mensual, feedback de sync, notificaciones locales, widget interactivo + Pantalla de Bloqueo, Siri/Atajos y backup automático verificado en `iPhone 18 Pro` (91/91 tests pasando, 0 errores, 0 warnings).
+- **Fase:** **Libreta Digital v1.0.0 (build 22)** con exclusión de gastos reembolsados, comparativa mensual, feedback de sync, notificaciones locales, widget interactivo + Pantalla de Bloqueo, Siri/Atajos y backup automático verificado en `iPhone 18 Pro` (91/91 tests pasando, 0 errores, 0 warnings).
 - **Siguiente paso:** Probar en dispositivo real las notificaciones locales, botón interactivo del widget, Pantalla de Bloqueo, atajos de Siri y backup en Archivos/iCloud Drive.
 - **Plataforma:** iOS 17+ (Swift 6 / SwiftUI / SwiftData / WidgetKit), 100 % local en iPhone.
-- **Marca visible:** Nombre de app, textos de UI y widget actualizados a **Tesorería**; identificadores internos (`Tesoreria`, bundle, App Group, URL scheme `tesoreria://callback`) intactos.
+- **Marca visible:** Nombre de app, textos de UI y widget actualizados a **Libreta Digital**; identificadores internos (`LibretaDigital`, bundle, App Group, URL scheme `libretadigital://callback`) intactos.
 
 ---
 
@@ -32,7 +32,7 @@
 - [x] Ejecutar `ui-ux-pro-max` y cerrar propuesta híbrida en `design-system/MASTER.md`.
 
 ### Fase 2: Esqueleto del Proyecto iOS y Capa de Datos
-- [x] Crear `project.yml` (XcodeGen) con `Info.plist` (Custom URL Scheme `tesoreria://callback`, Face ID, BackgroundTasks).
+- [x] Crear `project.yml` (XcodeGen) con `Info.plist` (Custom URL Scheme `libretadigital://callback`, Face ID, BackgroundTasks).
 - [x] Implementar modelos SwiftData (`BankConnection`, `BankAccount`, `Transaction`, `CategoryRule`, `Budget`, `SubscriptionItem`, `Loan`).
 - [x] Implementar `KeychainService` y `BiometricAuthService` (Face ID).
 - [x] Implementar `DemoDataSeeder` para pruebas completas en Simulator sin banco real.
@@ -40,7 +40,7 @@
 ### Fase 3: Integración Enable Banking (PSD2 Solo Lectura)
 - [x] Implementar `JWTGenerator` (firma RS256 local con clave `.pem` en Keychain).
 - [x] Implementar `EnableBankingClient` (`/aspsps?country=ES`, `/auth`, `/sessions`, `/accounts/{id}/balances`, `/accounts/{id}/transactions`).
-- [x] Implementar flujo OAuth/SCA con `ASWebAuthenticationSession` y captura de `tesoreria://callback`.
+- [x] Implementar flujo OAuth/SCA con `ASWebAuthenticationSession` y captura de `libretadigital://callback`.
 - [x] Implementar `SyncCoordinator` + `BGAppRefreshTask` + control de caducidad de consentimientos.
 
 ### Fase 4: Motor Financiero Local
@@ -80,12 +80,12 @@
 - [x] Integrar `BankLogoView` en `WalletBankCard` (cabecera), `HomeView` (pills de banco y próxima cuota), `LoansView` (tarjeta, resumen y editor), `SettingsView` (bancos conectados) y wizard Enable Banking (`country=ES`).
 - [x] Añadir `BankLogoCatalogTests` (7 tests) y verificar build + tests en `iPhone 18 Pro` (73/73 en verde, 0 errores, 0 warnings).
 
-### Fase 10: Lanzamiento Tesorería v1.0.0 (build 21)
+### Fase 10: Lanzamiento Libreta Digital v1.0.0 (build 22)
 - [x] `Transaction.isExcludedFromStats` + toggle en detalle de movimiento y etiqueta «Excluido» en filas; excluido de `FinancialAnalytics`.
 - [x] `FinancialAnalytics.monthComparison` + comparativa y chips de top categorías en Inicio.
 - [x] Botón de sincronización con spinner en Inicio y banner temporal de resultado (3,5 s).
 - [x] `NotificationService` (consentimientos, cobros ≥ 15 €, presupuestos 80 %/100 %) + ajuste y reprogramación tras sync.
 - [x] `ToggleWidgetDiscreetIntent` interactivo, familias `accessoryRectangular` y `accessoryCircular` en el widget.
-- [x] `GetLiquidityIntent`, `SyncBanksIntent` y `TesoreriaShortcuts` para Siri/Atajos.
-- [x] Backup automático diario (`tesoreria-autobackup.json`) en iCloud Drive o `Documents/Backups`, toggle y fecha en Ajustes; `UIFileSharingEnabled` y `LSSupportsOpeningDocumentsInPlace`.
-- [x] `LaunchV100Tests` y verificación final: 91/91 tests en verde, 0 errores, 0 warnings (`MARKETING_VERSION 1.0.0`, `CURRENT_PROJECT_VERSION 21`).
+- [x] `GetLiquidityIntent`, `SyncBanksIntent` y `LibretaDigitalShortcuts` para Siri/Atajos.
+- [x] Backup automático diario (`libretadigital-autobackup.json`) en iCloud Drive o `Documents/Backups`, toggle y fecha en Ajustes; `UIFileSharingEnabled` y `LSSupportsOpeningDocumentsInPlace`.
+- [x] `LaunchV100Tests` y verificación final: 91/91 tests en verde, 0 errores, 0 warnings (`MARKETING_VERSION 1.0.0`, `CURRENT_PROJECT_VERSION 22`).

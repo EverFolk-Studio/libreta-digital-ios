@@ -83,7 +83,7 @@ struct CommitmentsView: View {
                 EmptyStateView(
                     systemImage: "arrow.triangle.2.circlepath",
                     title: "Sin suscripciones detectadas",
-                    message: "Tesorería detecta cobros recurrentes del mismo comercio: 3 o más cobros mensuales (cada 26–35 días) o 2 anuales (cada 350–380 días) con importes similares. Los recibos de luz, hipoteca o seguros no cuentan."
+                    message: "Libreta Digital detecta cobros recurrentes del mismo comercio: 3 o más cobros mensuales (cada 26–35 días) o 2 anuales (cada 350–380 días) con importes similares. Los recibos de luz, hipoteca o seguros no cuentan."
                 )
                 Button {
                     rescanSubscriptions()
@@ -325,7 +325,7 @@ struct CommitmentsView: View {
                 EmptyStateView(
                     systemImage: "calendar.badge.clock",
                     title: "Sin recibos recurrentes detectados",
-                    message: "Tesorería detecta recibos de suministros, vivienda, seguros, impuestos o telefonía con 2 o más pagos periódicos: mensuales (25–36 días), bimestrales (55–68 días), trimestrales (82–100 días) o anuales (350–380 días), tolerando variaciones de importe de hasta ±40 %."
+                    message: "Libreta Digital detecta recibos de suministros, vivienda, seguros, impuestos o telefonía con 2 o más pagos periódicos: mensuales (25–36 días), bimestrales (55–68 días), trimestrales (82–100 días) o anuales (350–380 días), tolerando variaciones de importe de hasta ±40 %."
                 )
             }
             .huchaCard(padding: 18)
@@ -492,7 +492,7 @@ struct CommitmentsView: View {
                 EmptyStateView(
                     systemImage: "chart.pie",
                     title: "Sin presupuestos todavía",
-                    message: "Define un límite mensual por categoría (supermercado, restaurantes, ocio…) y Tesorería te avisará al superar el 80 % y el 100 %."
+                    message: "Define un límite mensual por categoría (supermercado, restaurantes, ocio…) y Libreta Digital te avisará al superar el 80 % y el 100 %."
                 )
                 Button {
                     viewModel.beginAddingBudget(existingBudgets: budgets)

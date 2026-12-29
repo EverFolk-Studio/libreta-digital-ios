@@ -67,7 +67,7 @@ final class BiometricAuthService {
     }
 
     /// Autenticación con biometría o código del dispositivo (fallback del sistema).
-    func authenticate(reason: String = "Desbloquea Tesorería para ver tus finanzas") async -> Bool {
+    func authenticate(reason: String = "Desbloquea Libreta Digital para ver tus finanzas") async -> Bool {
         await withCheckedContinuation { continuation in
             let context = LAContext()
             context.localizedCancelTitle = "Cancelar"

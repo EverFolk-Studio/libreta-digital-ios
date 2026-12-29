@@ -34,7 +34,7 @@ struct AuthCallback: Sendable, Equatable {
     let state: String?
 }
 
-/// Gestiona el flujo OAuth/SCA con `ASWebAuthenticationSession` y el callback `tesoreria://callback`.
+/// Gestiona el flujo OAuth/SCA con `ASWebAuthenticationSession` y el callback `libretadigital://callback`.
 @MainActor
 @Observable
 final class BankAuthSessionManager: NSObject, ASWebAuthenticationPresentationContextProviding {
@@ -66,9 +66,9 @@ final class BankAuthSessionManager: NSObject, ASWebAuthenticationPresentationCon
         }
     }
 
-    /// Lanza la web de autorización del banco y espera al callback `tesoreria://callback`
+    /// Lanza la web de autorización del banco y espera al callback `libretadigital://callback`
     /// tanto desde `ASWebAuthenticationSession` como desde `onOpenURL` (app-switching en bancos ES).
-    func authorize(url: URL, callbackURLScheme: String = "tesoreria") async throws -> URL {
+    func authorize(url: URL, callbackURLScheme: String = "libretadigital") async throws -> URL {
         isAuthenticating = true
         errorMessage = nil
         lastCallbackURL = nil
@@ -134,7 +134,7 @@ final class BankAuthSessionManager: NSObject, ASWebAuthenticationPresentationCon
         }
     }
 
-    /// Manejo de `onOpenURL`: valida `tesoreria://callback`, reanuda la sesión pendiente si existe y extrae el `code`.
+    /// Manejo de `onOpenURL`: valida `libretadigital://callback`, reanuda la sesión pendiente si existe y extrae el `code`.
     @discardableResult
     func handleIncomingURL(_ url: URL) -> AuthCallback? {
         guard Self.isValidCallbackURL(url) else { return nil }
@@ -152,10 +152,10 @@ final class BankAuthSessionManager: NSObject, ASWebAuthenticationPresentationCon
     }
 
     static func isValidCallbackURL(_ url: URL) -> Bool {
-        url.scheme?.lowercased() == "tesoreria" && url.host?.lowercased() == "callback"
+        url.scheme?.lowercased() == "libretadigital" && url.host?.lowercased() == "callback"
     }
 
-    /// Parsea `tesoreria://callback?code=...&state=...` y detecta errores del proveedor.
+    /// Parsea `libretadigital://callback?code=...&state=...` y detecta errores del proveedor.
     static func parseCallback(from url: URL) throws -> AuthCallback {
         guard isValidCallbackURL(url) else { throw BankAuthError.invalidCallback }
         let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
@@ -201,7 +201,7 @@ final class AuthCallbackRouter {
     private(set) var lastCallback: AuthCallback?
     private(set) var lastError: String?
 
-    /// Procesa `tesoreria://callback`. Devuelve `true` si la URL pertenece a Tesorería.
+    /// Procesa `libretadigital://callback`. Devuelve `true` si la URL pertenece a Libreta Digital.
     @discardableResult
     func handle(_ url: URL) -> Bool {
         guard BankAuthSessionManager.isValidCallbackURL(url) else { return false }

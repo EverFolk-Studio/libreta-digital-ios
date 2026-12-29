@@ -44,7 +44,7 @@ struct EnableBankingWizardView: View {
                     Section {
                         HStack(spacing: 10) {
                             ProgressView()
-                            Text("Conectando con \(viewModel.connectingASPSPName ?? "el banco")… Autoriza el acceso y vuelve a Tesorería.")
+                            Text("Conectando con \(viewModel.connectingASPSPName ?? "el banco")… Autoriza el acceso y vuelve a Libreta Digital.")
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                             Spacer()
@@ -185,7 +185,7 @@ struct EnableBankingWizardView: View {
         } header: {
             Text("2 · Consentimiento PSD2")
         } footer: {
-            Text("Los bancos españoles suelen permitir 90 días (algunos hasta 180). Tesorería vigila la caducidad y te avisa en Inicio y Ajustes para reautorizar en un toque.")
+            Text("Los bancos españoles suelen permitir 90 días (algunos hasta 180). Libreta Digital vigila la caducidad y te avisa en Inicio y Ajustes para reautorizar en un toque.")
         }
     }
 
@@ -300,7 +300,7 @@ struct EnableBankingWizardView: View {
         } header: {
             Text("Bancos disponibles en España")
         } footer: {
-            Text("Al tocar un banco se abrirá su web de autorización segura (SCA). Tesorería solo pide permiso de lectura de cuentas, saldos y movimientos. El consentimiento se puede revocar en cualquier momento desde Ajustes.")
+            Text("Al tocar un banco se abrirá su web de autorización segura (SCA). Libreta Digital solo pide permiso de lectura de cuentas, saldos y movimientos. El consentimiento se puede revocar en cualquier momento desde Ajustes.")
         }
     }
 

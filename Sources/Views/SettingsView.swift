@@ -193,7 +193,7 @@ struct SettingsView: View {
             set: { newValue in
                 appState.biometricEnabled = newValue
                 if newValue {
-                    viewModel.infoMessage = "Bloqueo activado: al volver a abrir Tesorería se pedirá \(appState.biometricService.biometryDisplayName) o el código del iPhone."
+                    viewModel.infoMessage = "Bloqueo activado: al volver a abrir Libreta Digital se pedirá \(appState.biometricService.biometryDisplayName) o el código del iPhone."
                 }
             }
         )
@@ -226,7 +226,7 @@ struct SettingsView: View {
                         let granted = await appState.notificationService.requestAuthorization()
                         guard granted else {
                             appState.notificationsEnabled = false
-                            viewModel.errorMessage = "No se ha concedido permiso para notificaciones. Actívalo en Ajustes de iOS > Tesorería > Notificaciones."
+                            viewModel.errorMessage = "No se ha concedido permiso para notificaciones. Actívalo en Ajustes de iOS > Libreta Digital > Notificaciones."
                             await appState.notificationService.rescheduleFromContext(
                                 context: modelContext,
                                 enabled: false
@@ -281,7 +281,7 @@ struct SettingsView: View {
         } header: {
             Text("Bancos conectados")
         } footer: {
-            Text("Tesorería solo solicita acceso de lectura (AISP): saldos y movimientos. Nunca inicia pagos ni almacena claves bancarias.")
+            Text("Libreta Digital solo solicita acceso de lectura (AISP): saldos y movimientos. Nunca inicia pagos ni almacena claves bancarias.")
         }
     }
 
@@ -462,7 +462,7 @@ struct SettingsView: View {
         } header: {
             Text("Categorización automática")
         } footer: {
-            Text("Primero se aplican siempre tus reglas y palabras clave locales. Solo si el resultado es «Otros» y la IA local está activada, Tesorería intenta clasificar con Apple Intelligence en el dispositivo o, si no está disponible, con un clasificador heurístico local. Nada sale de tu iPhone.")
+            Text("Primero se aplican siempre tus reglas y palabras clave locales. Solo si el resultado es «Otros» y la IA local está activada, Libreta Digital intenta clasificar con Apple Intelligence en el dispositivo o, si no está disponible, con un clasificador heurístico local. Nada sale de tu iPhone.")
         }
     }
 
@@ -496,7 +496,7 @@ struct SettingsView: View {
         } header: {
             Text("Backup local")
         } footer: {
-            Text("El backup automático guarda «tesoreria-autobackup.json» una vez al día en iCloud Drive o, si no está disponible, en Documentos/Backups (visible en la app Archivos). El JSON incluye reglas de categorización, presupuestos y préstamos manuales. El CSV incluye todos los movimientos con fecha, comercio, importe, categoría, cuenta y banco. Se guardan donde tú elijas dentro de Archivos.")
+            Text("El backup automático guarda «libretadigital-autobackup.json» una vez al día en iCloud Drive o, si no está disponible, en Documentos/Backups (visible en la app Archivos). El JSON incluye reglas de categorización, presupuestos y préstamos manuales. El CSV incluye todos los movimientos con fecha, comercio, importe, categoría, cuenta y banco. Se guardan donde tú elijas dentro de Archivos.")
         }
     }
 
@@ -505,7 +505,7 @@ struct SettingsView: View {
         do {
             let data = try appState.backupService.exportJSON(context: modelContext)
             backupDocument = BackupJSONDocument(data: data)
-            exportFileName = "tesoreria-backup-\(HuchaFormat.isoDay(.now))"
+            exportFileName = "libretadigital-backup-\(HuchaFormat.isoDay(.now))"
             isExportingBackup = true
         } catch {
             viewModel.errorMessage = "No se pudo preparar el backup: \(error.localizedDescription)"
@@ -520,7 +520,7 @@ struct SettingsView: View {
         }
         let csv = appState.backupService.makeCSV(transactions: transactions)
         csvDocument = TransactionsCSVDocument(csv: csv)
-        exportFileName = "tesoreria-movimientos-\(HuchaFormat.isoDay(.now))"
+        exportFileName = "libretadigital-movimientos-\(HuchaFormat.isoDay(.now))"
         isExportingCSV = true
     }
 
@@ -563,9 +563,9 @@ struct SettingsView: View {
             LabeledContent("Servidor propio", value: "Ninguno")
             LabeledContent("Datos", value: "Solo en este iPhone")
         } header: {
-            Text("Acerca de Tesorería")
+            Text("Acerca de Libreta Digital")
         } footer: {
-            Text("Tesorería es una app nativa de finanzas personales: SwiftUI, SwiftData, WidgetKit y Enable Banking. Tus datos financieros se guardan en el dispositivo y el widget solo recibe un resumen agregado sin claves ni tokens.")
+            Text("Libreta Digital es una app nativa de finanzas personales: SwiftUI, SwiftData, WidgetKit y Enable Banking. Tus datos financieros se guardan en el dispositivo y el widget solo recibe un resumen agregado sin claves ni tokens.")
         }
     }
 }

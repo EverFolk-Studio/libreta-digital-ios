@@ -14,7 +14,6 @@
 		13D82017EBD70FDECA0BA1DA /* DemoDataSeeder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 263C4779F26551524857D556 /* DemoDataSeeder.swift */; };
 		190DA371F3A3F34421E39A9A /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4FDFCF3338F6D35BAA502CD /* HomeView.swift */; };
 		1A18C9375C522FF732ADB42E /* CategorizationEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EF9AEAF3C0779FDBDB1D7A8 /* CategorizationEngine.swift */; };
-		1E2FBC21B366C038C3000F4F /* TesoreriaShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40853DA33DEB0CFC8ECEC992 /* TesoreriaShortcuts.swift */; };
 		1E4336DEC553F66EB2FD05D2 /* LoansViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E18141D573934FCA0CA0C157 /* LoansViewModel.swift */; };
 		213D25F33C495F4C89C2D031 /* ToggleWidgetDiscreetIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = F963EDA7221374B6314938CC /* ToggleWidgetDiscreetIntent.swift */; };
 		23B99A5D8200ED4F0D420850 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 9D38AA4A1890666FDD8E6FD7 /* PrivacyInfo.xcprivacy */; };
@@ -82,6 +81,7 @@
 		EB29A160157242D5A1F9146C /* CommitmentsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 035374829F4CD907908C4FFA /* CommitmentsViewModel.swift */; };
 		F10647DFDD0E100A64E5A64F /* Loan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8515442E7B5C3F362A1AF80F /* Loan.swift */; };
 		FB5760F0D2C04519A95BAC34 /* EnableBankingClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D16F420E535646AB332110F /* EnableBankingClient.swift */; };
+		FE9A6B0927650552CC8B16DC /* LibretaDigitalShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CBA712A3E1BD7AAFE298762 /* LibretaDigitalShortcuts.swift */; };
 		FED0DF71156E5BD2F819B96B /* SettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 087E04E387F2929C9C3DBBCD /* SettingsViewModel.swift */; };
 		FFF60A08427634712F93C102 /* EnableBankingParsingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 215F0130E63F6C140E3A6E9D /* EnableBankingParsingTests.swift */; };
 /* End PBXBuildFile section */
@@ -145,10 +145,10 @@
 		3C72F61DB73D5687862E5084 /* FinancialAnalytics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinancialAnalytics.swift; sourceTree = "<group>"; };
 		3EF9AEAF3C0779FDBDB1D7A8 /* CategorizationEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategorizationEngine.swift; sourceTree = "<group>"; };
 		3F4E7A1400DC9A78EBC6B27D /* InternalTransferDetectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InternalTransferDetectorTests.swift; sourceTree = "<group>"; };
-		40853DA33DEB0CFC8ECEC992 /* TesoreriaShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TesoreriaShortcuts.swift; sourceTree = "<group>"; };
 		44BF2FCF866DA8607CBAE725 /* Hucha.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Hucha.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		489C5C8CA04B5B8C55F4DEDF /* CategoryRule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryRule.swift; sourceTree = "<group>"; };
 		48A257AD9672BA320C15E3C1 /* LoanCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoanCalculator.swift; sourceTree = "<group>"; };
+		4CBA712A3E1BD7AAFE298762 /* LibretaDigitalShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibretaDigitalShortcuts.swift; sourceTree = "<group>"; };
 		4F0062260B35B20A9A20A1A5 /* BankLogoCatalogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BankLogoCatalogTests.swift; sourceTree = "<group>"; };
 		525117D288067EE19C1A6246 /* SharedWidgetSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedWidgetSummary.swift; sourceTree = "<group>"; };
 		5B7E30C085F079318C167D99 /* SubscriptionDetectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionDetectorTests.swift; sourceTree = "<group>"; };
@@ -280,7 +280,7 @@
 		59F2FC27135288C28568B67C /* Intents */ = {
 			isa = PBXGroup;
 			children = (
-				40853DA33DEB0CFC8ECEC992 /* TesoreriaShortcuts.swift */,
+				4CBA712A3E1BD7AAFE298762 /* LibretaDigitalShortcuts.swift */,
 			);
 			path = Intents;
 			sourceTree = "<group>";
@@ -553,6 +553,7 @@
 				629B7EB01CE7F110A80DDE35 /* InternalTransferDetector.swift in Sources */,
 				BAA151BC7A59723FB90ED6A2 /* JWTGenerator.swift in Sources */,
 				02D53F75368C49A4F75CA364 /* KeychainService.swift in Sources */,
+				FE9A6B0927650552CC8B16DC /* LibretaDigitalShortcuts.swift in Sources */,
 				F10647DFDD0E100A64E5A64F /* Loan.swift in Sources */,
 				BECA8D66409817A95F5BCB24 /* LoanAutoSync.swift in Sources */,
 				7671C89490E08E296A3A423A /* LoanCalculator.swift in Sources */,
@@ -570,7 +571,6 @@
 				E4411A557D2FD47ADB328B88 /* SubscriptionDetector.swift in Sources */,
 				6E2B16EB785AD3043BDFB7E5 /* SubscriptionItem.swift in Sources */,
 				D2DDDDD16943B7EC064778F0 /* SyncCoordinator.swift in Sources */,
-				1E2FBC21B366C038C3000F4F /* TesoreriaShortcuts.swift in Sources */,
 				2618F66E88555016520FE452 /* Theme.swift in Sources */,
 				2883B4B72464EC6C20FD341D /* ToggleWidgetDiscreetIntent.swift in Sources */,
 				45946E76032F0C5392E5EDF7 /* Transaction.swift in Sources */,
@@ -662,7 +662,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 21;
+				CURRENT_PROJECT_VERSION = 22;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_NS_ASSERTIONS = NO;
@@ -677,6 +677,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LIBRETA_BUNDLE_ID = es.everfolkstudio.LibretaDigital;
 				MARKETING_VERSION = 1.0.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
@@ -687,7 +688,6 @@
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_STRICT_CONCURRENCY = complete;
 				SWIFT_VERSION = 6.0;
-				TESORERIA_BUNDLE_ID = es.everfolkstudio.Tesoreria;
 			};
 			name = Release;
 		};
@@ -702,7 +702,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(TESORERIA_BUNDLE_ID).tests";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LIBRETA_BUNDLE_ID).tests";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Hucha.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Hucha";
@@ -718,7 +718,7 @@
 				INFOPLIST_FILE = HuchaWidget/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = "$(TESORERIA_BUNDLE_ID).widget";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LIBRETA_BUNDLE_ID).widget";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -736,7 +736,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(TESORERIA_BUNDLE_ID).tests";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LIBRETA_BUNDLE_ID).tests";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Hucha.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Hucha";
@@ -778,7 +778,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 21;
+				CURRENT_PROJECT_VERSION = 22;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -799,6 +799,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LIBRETA_BUNDLE_ID = es.everfolkstudio.LibretaDigital;
 				MARKETING_VERSION = 1.0.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -810,7 +811,6 @@
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_STRICT_CONCURRENCY = complete;
 				SWIFT_VERSION = 6.0;
-				TESORERIA_BUNDLE_ID = es.everfolkstudio.Tesoreria;
 			};
 			name = Debug;
 		};
@@ -823,7 +823,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Resources/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Tesorería";
+				INFOPLIST_KEY_CFBundleDisplayName = "Libreta Digital";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -831,7 +831,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(TESORERIA_BUNDLE_ID)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LIBRETA_BUNDLE_ID)";
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -847,7 +847,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Resources/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Tesorería";
+				INFOPLIST_KEY_CFBundleDisplayName = "Libreta Digital";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -855,7 +855,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(TESORERIA_BUNDLE_ID)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LIBRETA_BUNDLE_ID)";
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -871,7 +871,7 @@
 				INFOPLIST_FILE = HuchaWidget/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = "$(TESORERIA_BUNDLE_ID).widget";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LIBRETA_BUNDLE_ID).widget";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = 1;

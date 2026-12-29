@@ -48,7 +48,7 @@ struct HuchaSummaryWidget: Widget {
         StaticConfiguration(kind: kind, provider: HuchaWidgetProvider()) { entry in
             HuchaWidgetEntryView(entry: entry)
         }
-        .configurationDisplayName("Tesorería · Resumen")
+        .configurationDisplayName("Libreta Digital · Resumen")
         .description("Liquidez total, balance del mes y próximo cobro. Solo lee un resumen agregado del App Group.")
         .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular, .accessoryCircular])
     }
@@ -86,7 +86,7 @@ struct HuchaWidgetEntryView: View {
                 Color(uiColor: .secondarySystemGroupedBackground)
             }
         }
-        .widgetURL(URL(string: "tesoreria://inicio"))
+        .widgetURL(URL(string: "libretadigital://inicio"))
     }
 }
 
@@ -148,7 +148,7 @@ private struct WidgetBrandHeader: View {
             Image(systemName: "banknote.fill")
                 .font(.caption2.weight(.bold))
                 .foregroundStyle(WidgetPalette.accent)
-            Text("Tesorería")
+            Text("Libreta Digital")
                 .font(.caption.weight(.bold))
                 .foregroundStyle(.secondary)
             Spacer(minLength: 2)
@@ -205,7 +205,7 @@ private struct SmallWidgetView: View {
                 }
                 .foregroundStyle(summary.monthNet >= 0 ? WidgetPalette.income : WidgetPalette.warning)
 
-                Text(summary.bankCount > 0 ? "\(summary.bankCount) \(summary.bankCount == 1 ? "banco" : "bancos") · \(WidgetFormat.dayMonth(summary.updatedAt))" : "Abre Tesorería para empezar")
+                Text(summary.bankCount > 0 ? "\(summary.bankCount) \(summary.bankCount == 1 ? "banco" : "bancos") · \(WidgetFormat.dayMonth(summary.updatedAt))" : "Abre Libreta Digital para empezar")
                     .font(.system(size: 10, weight: .medium))
                     .foregroundStyle(.tertiary)
                     .lineLimit(1)
@@ -304,7 +304,7 @@ private struct MediumWidgetView: View {
                                 .lineLimit(1)
                         }
                     } else {
-                        Text(summary.bankCount > 0 ? "Sin suscripciones próximas" : "Abre Tesorería para empezar")
+                        Text(summary.bankCount > 0 ? "Sin suscripciones próximas" : "Abre Libreta Digital para empezar")
                             .font(.caption2)
                             .foregroundStyle(.secondary)
                             .lineLimit(2)
@@ -348,7 +348,7 @@ private struct AccessoryRectangularView: View {
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 4) {
                     Image(systemName: "banknote.fill")
-                    Text("Tesorería")
+                    Text("Libreta Digital")
                         .font(.caption2.weight(.semibold))
                     Spacer(minLength: 2)
                     if masked {
@@ -379,7 +379,7 @@ private struct AccessoryRectangularView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         } else {
             VStack(alignment: .leading, spacing: 2) {
-                Label("Tesorería", systemImage: "banknote.fill")
+                Label("Libreta Digital", systemImage: "banknote.fill")
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(.secondary)
                 Text("Abre la app")
@@ -442,7 +442,7 @@ private struct EmptyWidgetView: View {
             Image(systemName: "building.columns")
                 .font(.title3.weight(.semibold))
                 .foregroundStyle(WidgetPalette.accent)
-            Text("Abre Tesorería")
+            Text("Abre Libreta Digital")
                 .font(.subheadline.weight(.bold))
             Text("Conecta un banco o activa el Modo Demo para ver aquí tu liquidez y tu balance del mes.")
                 .font(.caption2)

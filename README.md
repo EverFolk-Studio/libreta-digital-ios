@@ -1,12 +1,12 @@
 <div align="center">
-  <img src="assets/banner.png" alt="Tesorería" width="100%" />
+  <img src="assets/banner.png" alt="Libreta Digital" width="100%" />
 </div>
 
 <p align="center">
-  <img src="Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png" width="110" height="110" alt="Tesorería Logo" style="border-radius: 22px;" />
+  <img src="Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png" width="110" height="110" alt="Libreta Digital Logo" style="border-radius: 22px;" />
 </p>
 
-<h1 align="center">Tesorería</h1>
+<h1 align="center">Libreta Digital</h1>
 
 <p align="center">
   <img src="https://img.shields.io/badge/iOS-17.0%2B-047857?style=flat-square&logo=apple" alt="iOS 17+" />
@@ -16,14 +16,14 @@
   <img src="https://img.shields.io/badge/Privacy-100%25%20On--Device-111827?style=flat-square" alt="100% On-Device" />
 </p>
 
-**Tesorería** es una aplicación nativa para iOS diseñada para conectar tus bancos españoles mediante **Open Banking PSD2 (Enable Banking)** en modo **estrictamente de solo lectura (AISP)** y controlar liquidez, movimientos, recibos, suscripciones, presupuestos y préstamos de forma **100 % local en tu iPhone**, sin servidores intermedios ni rastreadores.
+**Libreta Digital** es una aplicación nativa para iOS diseñada para conectar tus bancos españoles mediante **Open Banking PSD2 (Enable Banking)** en modo **estrictamente de solo lectura (AISP)** y controlar liquidez, movimientos, recibos, suscripciones, presupuestos y préstamos de forma **100 % local en tu iPhone**, sin servidores intermedios ni rastreadores.
 
 ---
 
 ## Capturas de pantalla
 
 <p align="center">
-  <img src="docs/assets/screenshot-inicio.png" width="190" alt="Tesorería Inicio y liquidez total" />
+  <img src="docs/assets/screenshot-inicio.png" width="190" alt="Libreta Digital Inicio y liquidez total" />
   &nbsp;
   <img src="docs/assets/screenshot-movimientos.png" width="190" alt="Movimientos unificados y logos" />
   &nbsp;
@@ -38,7 +38,7 @@
 
 - **Conexión PSD2 Solo Lectura (AISP):**
   - Catálogo dinámico de bancos españoles (`GET /aspsps?country=ES`) vía Enable Banking (BBVA, CaixaBank, imagin, Santander, Openbank, Sabadell, ING, Bankinter, Abanca, Cajamar, Caja Rural, MyInvestor, Revolut, N26, etc.).
-  - Autorización oficial mediante `ASWebAuthenticationSession` (`tesoreria://callback`) y control de caducidad del consentimiento (90–180 días).
+  - Autorización oficial mediante `ASWebAuthenticationSession` (`libretadigital://callback`) y control de caducidad del consentimiento (90–180 días).
   - Firma JWT (`RS256`) local en el dispositivo con `Security` (`SecKey`) usando tu clave `.pem` guardada en el **Keychain de iOS**.
 - **Portada Híbrida Wallet + Movimientos:**
   - Mazo de tarjetas por banco estilo Apple Wallet, **pills horizontales de filtro por banco** y lista de movimientos individuales directamente en Inicio.
@@ -78,7 +78,7 @@
    ```bash
    cp Local.xcconfig.example Local.xcconfig
    ```
-   y define tu `DEVELOPMENT_TEAM` y `TESORERIA_BUNDLE_ID`.
+   y define tu `DEVELOPMENT_TEAM` y `LIBRETA_BUNDLE_ID`.
 3. Genera el proyecto Xcode y compila:
    ```bash
    xcodegen generate

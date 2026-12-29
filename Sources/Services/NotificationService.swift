@@ -2,20 +2,20 @@ import Foundation
 import SwiftData
 import UserNotifications
 
-/// Notificaciones locales de Tesorería: caducidad de consentimientos PSD2,
+/// Notificaciones locales de Libreta Digital: caducidad de consentimientos PSD2,
 /// cobros próximos importantes y presupuestos mensuales al 80 % / 100 %.
 @MainActor
 final class NotificationService {
     static let shared = NotificationService()
 
-    static let identifierPrefix = "tesoreria.alert."
+    static let identifierPrefix = "libretadigital.alert."
     static let consentLeadDays = 7
     static let highChargeMinimumAmount: Decimal = 15
     static let highChargeWindowDays = 2...7
     static let highChargeLeadHours = 48
     static let budgetWarningRatio = 0.8
     static let budgetExceededRatio = 1.0
-    static let budgetStateDefaultsKey = "tesoreria.notifications.budgetStates"
+    static let budgetStateDefaultsKey = "libretadigital.notifications.budgetStates"
 
     private let center: UNUserNotificationCenter
     private let defaults: UserDefaults
@@ -153,7 +153,7 @@ final class NotificationService {
 
     // MARK: - Reprogramación
 
-    /// Limpia las alertas previas (`tesoreria.alert.*`) y, si `enabled` es true,
+    /// Limpia las alertas previas (`libretadigital.alert.*`) y, si `enabled` es true,
     /// programa las peticiones actuales de forma determinista.
     func rescheduleNotifications(
         connections: [BankConnection],

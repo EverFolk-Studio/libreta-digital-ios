@@ -78,7 +78,7 @@ enum BackupError: LocalizedError {
 /// y movimientos en CSV. Todo ocurre en el dispositivo.
 @MainActor
 final class BackupService {
-    static let autoBackupFileName = "tesoreria-autobackup.json"
+    static let autoBackupFileName = "libretadigital-autobackup.json"
     static let autoBackupDirectoryName = "Backups"
     static let autoBackupMinimumInterval: TimeInterval = 24 * 60 * 60
 
@@ -97,7 +97,7 @@ final class BackupService {
 
     // MARK: Backup automático diario
 
-    /// Exporta `tesoreria-autobackup.json` si nunca se ha hecho o si han pasado >= 24 h.
+    /// Exporta `libretadigital-autobackup.json` si nunca se ha hecho o si han pasado >= 24 h.
     /// Prefiere iCloud Drive (`Documents` del contenedor ubiquo) y, si no está disponible,
     /// guarda en `Documents/Backups/` (visible en la app Archivos).
     /// Devuelve la URL escrita o `nil` si todavía no toca hacer backup.

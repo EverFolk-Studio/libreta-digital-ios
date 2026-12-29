@@ -181,7 +181,7 @@ final class SettingsViewModel {
         aspsps.filter { BankLogoCatalog.bank(for: $0.name) == nil }
     }
 
-    /// Flujo completo: `/auth` → `ASWebAuthenticationSession` → callback `tesoreria://callback` → `/sessions`.
+    /// Flujo completo: `/auth` → `ASWebAuthenticationSession` → callback `libretadigital://callback` → `/sessions`.
     @discardableResult
     func connect(
         aspsp: ASPSP,

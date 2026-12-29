@@ -3,8 +3,8 @@ import Foundation
 /// Acceso al almacén compartido con la extensión de widget (App Group).
 /// Solo se guarda un resumen agregado; nunca credenciales ni tokens.
 enum SharedWidgetStore {
-    static let appGroupID = "group.es.everfolkstudio.Tesoreria"
-    static let summaryKey = "tesoreria.widget.summary"
+    static let appGroupID = "group.es.everfolkstudio.LibretaDigital"
+    static let summaryKey = "libretadigital.widget.summary"
     static let widgetKind = "HuchaWidget"
 
     private static func defaults() -> UserDefaults {

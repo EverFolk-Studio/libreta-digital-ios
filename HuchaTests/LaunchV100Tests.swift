@@ -268,14 +268,14 @@ struct LaunchV100Tests {
         #expect(requests.allSatisfy { $0.identifier.hasPrefix(NotificationService.identifierPrefix) })
 
         // Consentimiento: 7 días antes de caducar (20 jun -> 13 jun)
-        let consentRequest = try #require(requests.first { $0.identifier.hasPrefix("tesoreria.alert.consent.") })
+        let consentRequest = try #require(requests.first { $0.identifier.hasPrefix("libretadigital.alert.consent.") })
         let consentTrigger = try #require(consentRequest.trigger as? UNCalendarNotificationTrigger)
         let consentFire = try #require(TestCalendar.utc.date(from: consentTrigger.dateComponents))
         #expect(consentFire == TestCalendar.date(2026, 6, 13, hour: 10))
         #expect(consentRequest.content.title.contains("Consentimiento"))
 
         // Recibo >= 15 € dentro de 2–7 días: aviso 48 h antes (15 jun -> 13 jun)
-        let billRequest = try #require(requests.first { $0.identifier == "tesoreria.alert.bill.iberdrola_monthly" })
+        let billRequest = try #require(requests.first { $0.identifier == "libretadigital.alert.bill.iberdrola_monthly" })
         let billTrigger = try #require(billRequest.trigger as? UNCalendarNotificationTrigger)
         let billFire = try #require(TestCalendar.utc.date(from: billTrigger.dateComponents))
         #expect(billFire == TestCalendar.date(2026, 6, 13, hour: 10))
@@ -284,7 +284,7 @@ struct LaunchV100Tests {
         #expect(requests.contains { $0.identifier.contains("alquiler") } == false)
 
         // Suscripción >= 15 € dentro de 2–7 días: aviso 48 h antes (14 jun -> 12 jun)
-        let subscriptionRequest = try #require(requests.first { $0.identifier == "tesoreria.alert.subscription.netflix" })
+        let subscriptionRequest = try #require(requests.first { $0.identifier == "libretadigital.alert.subscription.netflix" })
         let subscriptionTrigger = try #require(subscriptionRequest.trigger as? UNCalendarNotificationTrigger)
         let subscriptionFire = try #require(TestCalendar.utc.date(from: subscriptionTrigger.dateComponents))
         #expect(subscriptionFire == TestCalendar.date(2026, 6, 12, hour: 10))
@@ -292,9 +292,9 @@ struct LaunchV100Tests {
         #expect(requests.contains { $0.identifier.contains("dismissed") } == false)
 
         // Presupuestos: 85 % -> aviso 80 %; 120 % -> superado; 10 % -> sin aviso
-        let warningRequest = try #require(requests.first { $0.identifier == "tesoreria.alert.budget.groceries.warning" })
+        let warningRequest = try #require(requests.first { $0.identifier == "libretadigital.alert.budget.groceries.warning" })
         #expect(warningRequest.content.title.contains("80"))
-        let exceededRequest = try #require(requests.first { $0.identifier == "tesoreria.alert.budget.transport.exceeded" })
+        let exceededRequest = try #require(requests.first { $0.identifier == "libretadigital.alert.budget.transport.exceeded" })
         #expect(exceededRequest.content.title.contains("superado"))
         #expect(requests.contains { $0.identifier.contains("budget.leisure") } == false)
         let budgetTrigger = try #require(warningRequest.trigger as? UNTimeIntervalNotificationTrigger)
@@ -303,7 +303,7 @@ struct LaunchV100Tests {
 
     @Test("rescheduleNotifications con enabled=false limpia las alertas pendientes")
     func disabledNotificationsClearPendingAlerts() async throws {
-        let suiteName = "tesoreria.tests.notifications.\(UUID().uuidString)"
+        let suiteName = "libretadigital.tests.notifications.\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suiteName))
         defer { defaults.removePersistentDomain(forName: suiteName) }
         let service = NotificationService(defaults: defaults)
@@ -326,9 +326,9 @@ struct LaunchV100Tests {
 
     // MARK: - 4. Backup automático
 
-    @Test("BackupService exporta tesoreria-autobackup.json como máximo una vez cada 24 h")
+    @Test("BackupService exporta libretadigital-autobackup.json como máximo una vez cada 24 h")
     func autoBackupRespectsDailyIntervalAndWritesFile() throws {
-        let suiteName = "tesoreria.tests.backup.\(UUID().uuidString)"
+        let suiteName = "libretadigital.tests.backup.\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suiteName))
         defer { defaults.removePersistentDomain(forName: suiteName) }
 
@@ -346,7 +346,7 @@ struct LaunchV100Tests {
             try service.performAutoBackupIfNeeded(context: context, now: now, directoryOverride: directory)
         )
         #expect(firstURL.lastPathComponent == BackupService.autoBackupFileName)
-        #expect(firstURL.lastPathComponent == "tesoreria-autobackup.json")
+        #expect(firstURL.lastPathComponent == "libretadigital-autobackup.json")
         #expect(FileManager.default.fileExists(atPath: firstURL.path))
         #expect(service.lastAutoBackupDate == now)
 
@@ -387,7 +387,7 @@ struct LaunchV100Tests {
 
     @Test("BackupService usa Documentos/Backups como fallback si no hay iCloud Drive")
     func autoBackupFallsBackToDocumentsBackups() throws {
-        let suiteName = "tesoreria.tests.backup.fallback.\(UUID().uuidString)"
+        let suiteName = "libretadigital.tests.backup.fallback.\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suiteName))
         defer { defaults.removePersistentDomain(forName: suiteName) }
 
@@ -406,7 +406,7 @@ struct LaunchV100Tests {
         defer { try? FileManager.default.removeItem(at: url) }
 
         #expect(FileManager.default.fileExists(atPath: url.path))
-        #expect(url.lastPathComponent == "tesoreria-autobackup.json")
+        #expect(url.lastPathComponent == "libretadigital-autobackup.json")
         if FileManager.default.url(forUbiquityContainerIdentifier: nil) == nil {
             #expect(url.deletingLastPathComponent().lastPathComponent == "Backups")
             let documents = try FileManager.default.url(

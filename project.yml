@@ -18,9 +18,9 @@ settings:
     SWIFT_VERSION: "6.0"
     SWIFT_STRICT_CONCURRENCY: complete
     DEVELOPMENT_TEAM: ""
-    TESORERIA_BUNDLE_ID: es.everfolkstudio.Tesoreria
+    LIBRETA_BUNDLE_ID: es.everfolkstudio.LibretaDigital
     MARKETING_VERSION: "1.0.0"
-    CURRENT_PROJECT_VERSION: "21"
+    CURRENT_PROJECT_VERSION: "22"
     CODE_SIGN_STYLE: Automatic
     ENABLE_USER_SCRIPT_SANDBOXING: YES
     SWIFT_EMIT_LOC_STRINGS: YES
@@ -42,16 +42,16 @@ targets:
     info:
       path: Resources/Info.plist
       properties:
-        CFBundleDisplayName: Tesorería
+        CFBundleDisplayName: Libreta Digital
         CFBundleDevelopmentRegion: es
         CFBundleURLTypes:
           - CFBundleTypeRole: Editor
-            CFBundleURLName: es.everfolkstudio.Tesoreria
+            CFBundleURLName: es.everfolkstudio.LibretaDigital
             CFBundleURLSchemes:
-              - tesoreria
-        NSFaceIDUsageDescription: "Tesorería usa Face ID para desbloquear tus datos financieros sin salir del dispositivo."
+              - libretadigital
+        NSFaceIDUsageDescription: "Libreta Digital usa Face ID para desbloquear tus datos financieros sin salir del dispositivo."
         BGTaskSchedulerPermittedIdentifiers:
-          - es.everfolkstudio.Tesoreria.refresh
+          - es.everfolkstudio.LibretaDigital.refresh
         UIBackgroundModes:
           - fetch
         ITSAppUsesNonExemptEncryption: false
@@ -60,11 +60,11 @@ targets:
         LSSupportsOpeningDocumentsInPlace: true
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: "$(TESORERIA_BUNDLE_ID)"
+        PRODUCT_BUNDLE_IDENTIFIER: "$(LIBRETA_BUNDLE_ID)"
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
-        INFOPLIST_KEY_CFBundleDisplayName: Tesorería
+        INFOPLIST_KEY_CFBundleDisplayName: Libreta Digital
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_ENTITLEMENTS: Resources/Hucha.entitlements
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -92,7 +92,7 @@ targets:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: "$(TESORERIA_BUNDLE_ID).widget"
+        PRODUCT_BUNDLE_IDENTIFIER: "$(LIBRETA_BUNDLE_ID).widget"
         GENERATE_INFOPLIST_FILE: YES
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_ENTITLEMENTS: HuchaWidget/HuchaWidget.entitlements
@@ -110,7 +110,7 @@ targets:
       - target: Hucha
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: "$(TESORERIA_BUNDLE_ID).tests"
+        PRODUCT_BUNDLE_IDENTIFIER: "$(LIBRETA_BUNDLE_ID).tests"
         GENERATE_INFOPLIST_FILE: YES
         TARGETED_DEVICE_FAMILY: "1"
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Hucha.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Hucha"
