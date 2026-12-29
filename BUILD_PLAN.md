@@ -1,7 +1,7 @@
 # Hucha — Plan de Construcción (`BUILD_PLAN.md`)
 
 ## Estado Actual
-- **Fase:** **Libreta Digital v1.0.0 (build 22)** con exclusión de gastos reembolsados, comparativa mensual, feedback de sync, notificaciones locales, widget interactivo + Pantalla de Bloqueo, Siri/Atajos y backup automático verificado en `iPhone 18 Pro` (91/91 tests pasando, 0 errores, 0 warnings).
+- **Fase:** **Libreta Digital v1.0.0 (build 22)** con exclusión de gastos reembolsados, comparativa mensual, feedback de sync, notificaciones locales, widget interactivo + Pantalla de Bloqueo, Siri/Atajos, backup automático y fix de aislamiento Swift 6 en `BackgroundRefreshScheduler` verificado en `iPhone 18 Pro` (92/92 tests pasando, 0 errores, 0 warnings).
 - **Siguiente paso:** Probar en dispositivo real las notificaciones locales, botón interactivo del widget, Pantalla de Bloqueo, atajos de Siri y backup en Archivos/iCloud Drive.
 - **Plataforma:** iOS 17+ (Swift 6 / SwiftUI / SwiftData / WidgetKit), 100 % local en iPhone.
 - **Marca visible:** Nombre de app, textos de UI y widget actualizados a **Libreta Digital**; identificadores internos (`LibretaDigital`, bundle, App Group, URL scheme `libretadigital://callback`) intactos.
@@ -21,7 +21,7 @@
 - `Sources/UI/` — `Components`, `HuchaFormat`, `Theme`, `WalletBankCard`, `BrandLogoCatalog` (40 marcas + normalización), `BrandLogoView` (logos vectoriales offline + fallback), `BankLogoCatalog` (21 bancos ES + normalización ASPSP), `BankLogoView` (logos bancarios vectoriales offline + monograma/`building.columns.fill`).
 - `HuchaTests/BankLogoCatalogTests.swift` — 7 tests Swift Testing de reconocimiento de variantes bancarias, normalización, monogramas y rechazo de regionales no incluidos.
 - `HuchaWidget/` — Extensión WidgetKit (`systemSmall` y `systemMedium`) con App Group.
-- `HuchaTests/` — 91 tests unitarios con Swift Testing (incluye `LaunchV100Tests` para estadísticas, comparativa, notificaciones y backup automático).
+- `HuchaTests/` — 92 tests unitarios con Swift Testing (incluye `LaunchV100Tests` y `BackgroundRefreshSchedulerTests` para el `expirationHandler` en segundo plano).
 
 ---
 

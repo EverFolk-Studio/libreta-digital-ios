@@ -30,11 +30,12 @@ private struct UncheckedTaskBox: @unchecked Sendable {
 /// Registro y planificación de la sincronización periódica (`BGAppRefreshTask`).
 @MainActor
 enum BackgroundRefreshScheduler {
-    static let taskIdentifier = "es.everfolkstudio.LibretaDigital.refresh"
-    static let minimumInterval: TimeInterval = 30 * 60
+    nonisolated static let taskIdentifier = "es.everfolkstudio.LibretaDigital.refresh"
+    nonisolated static let minimumInterval: TimeInterval = 30 * 60
 
     /// Debe llamarse una sola vez al arrancar la app, antes de terminar `application(_:didFinishLaunching:)`.
-    static func register(container: ModelContainer) {
+    /// `nonisolated`: `BackgroundTasks` invoca el `launchHandler` en una cola de fondo.
+    nonisolated static func register(container: ModelContainer) {
         sharedBackgroundContainer.set(container)
         BGTaskScheduler.shared.register(forTaskWithIdentifier: taskIdentifier, using: nil) { task in
             let box = UncheckedTaskBox(task: task)
@@ -45,6 +46,7 @@ enum BackgroundRefreshScheduler {
     }
 
     /// Programa el próximo refresco. En Simulator o sin permiso el sistema puede rechazarlo: se ignora.
+    @MainActor
     static func schedule() {
         let request = BGAppRefreshTaskRequest(identifier: taskIdentifier)
         request.earliestBeginDate = Date(timeIntervalSinceNow: minimumInterval)
@@ -55,10 +57,17 @@ enum BackgroundRefreshScheduler {
         }
     }
 
+    @MainActor
     static func cancelAll() {
         BGTaskScheduler.shared.cancel(taskRequestWithIdentifier: taskIdentifier)
     }
 
+    /// `nonisolated` para que `BackgroundTasks` pueda invocarlo desde una cola de fondo.
+    nonisolated static func makeExpirationHandler(cancelling work: Task<Bool, Never>) -> @Sendable () -> Void {
+        { work.cancel() }
+    }
+
+    @MainActor
     private static func handle(task: BGTask) async {
         schedule()
         guard let container = sharedBackgroundContainer.get() else {
@@ -72,9 +81,7 @@ enum BackgroundRefreshScheduler {
             let added = await coordinator.syncAll(context: context, reason: .background)
             return added >= 0 && coordinator.lastError == nil
         }
-        task.expirationHandler = {
-            work.cancel()
-        }
+        task.expirationHandler = makeExpirationHandler(cancelling: work)
         let success = await work.value
         task.setTaskCompleted(success: success)
     }

@@ -25,6 +25,7 @@
 		2C620917A23EDA8A7C9F011F /* SharedWidgetSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 525117D288067EE19C1A6246 /* SharedWidgetSummary.swift */; };
 		2C6939C235E09CB2A7716127 /* InternalTransferDetectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F4E7A1400DC9A78EBC6B27D /* InternalTransferDetectorTests.swift */; };
 		39C497BE6B771737FBA016D1 /* TransactionsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0B2CFC7DEDEE1D0E85A76B3 /* TransactionsViewModel.swift */; };
+		3B90F674BAF7AF0FF15CB92F /* BackgroundRefreshSchedulerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8773EBC7C34A4D4D50F4E3E4 /* BackgroundRefreshSchedulerTests.swift */; };
 		41C47A2950F88B462B0707DE /* SmartCategorizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC676D1BE1621767CB85C650 /* SmartCategorizer.swift */; };
 		45946E76032F0C5392E5EDF7 /* Transaction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71040A3A7A83A82CF5BB8956 /* Transaction.swift */; };
 		46A62C44082C60D1F2800867 /* HuchaWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 73D114FEDC36D8D940CA08AA /* HuchaWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -163,6 +164,7 @@
 		77A2936C77E83BB8E912FDA6 /* TransactionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionsView.swift; sourceTree = "<group>"; };
 		84671F9250B26A6ABF6D35C2 /* JWTGeneratorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JWTGeneratorTests.swift; sourceTree = "<group>"; };
 		8515442E7B5C3F362A1AF80F /* Loan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Loan.swift; sourceTree = "<group>"; };
+		8773EBC7C34A4D4D50F4E3E4 /* BackgroundRefreshSchedulerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundRefreshSchedulerTests.swift; sourceTree = "<group>"; };
 		91168A96F98F9280B19EED6D /* EnableBankingModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnableBankingModels.swift; sourceTree = "<group>"; };
 		952364306862535713F461C3 /* BackgroundRefreshScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundRefreshScheduler.swift; sourceTree = "<group>"; };
 		9D38AA4A1890666FDD8E6FD7 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -298,6 +300,7 @@
 		A1D616C034833BB764629CE3 /* HuchaTests */ = {
 			isa = PBXGroup;
 			children = (
+				8773EBC7C34A4D4D50F4E3E4 /* BackgroundRefreshSchedulerTests.swift */,
 				4F0062260B35B20A9A20A1A5 /* BankLogoCatalogTests.swift */,
 				FBAABA0B247AA50854F25F9A /* BillForecastEngineTests.swift */,
 				75C6170A231C15A8EFAF26D7 /* BrandLogoCatalogTests.swift */,
@@ -596,6 +599,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3B90F674BAF7AF0FF15CB92F /* BackgroundRefreshSchedulerTests.swift in Sources */,
 				DD09FF57404940E8A3546303 /* BankLogoCatalogTests.swift in Sources */,
 				929EF8C9AB88B9EA97D4AEDB /* BillForecastEngineTests.swift in Sources */,
 				E7A41E1D75F0964B19D02F9E /* BrandLogoCatalogTests.swift in Sources */,
@@ -662,7 +666,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 22;
+				CURRENT_PROJECT_VERSION = 23;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_NS_ASSERTIONS = NO;
@@ -778,7 +782,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 22;
+				CURRENT_PROJECT_VERSION = 23;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
