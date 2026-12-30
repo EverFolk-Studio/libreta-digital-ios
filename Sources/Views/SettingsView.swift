@@ -286,10 +286,10 @@ struct SettingsView: View {
     }
 
     private func bankRow(_ connection: BankConnection) -> some View {
-        HStack(alignment: .center, spacing: 10) {
+        HStack(alignment: .center, spacing: HuchaGrid.sm) {
             BankLogoView(bankName: connection.aspspName, size: 34)
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: HuchaGrid.micro) {
                 Text(connection.aspspName)
                     .font(.subheadline.weight(.semibold))
                     .lineLimit(1)
@@ -299,7 +299,7 @@ struct SettingsView: View {
                     .lineLimit(1)
             }
 
-            Spacer(minLength: 6)
+            Spacer(minLength: HuchaGrid.xs)
 
             ConsentBadge(status: connection.consentStatus)
 
@@ -325,7 +325,7 @@ struct SettingsView: View {
             .buttonStyle(.plain)
             .accessibilityLabel("Opciones de \(connection.aspspName)")
         }
-        .padding(.vertical, 2)
+        .padding(.vertical, HuchaGrid.micro)
         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
             Button(role: .destructive) {
                 pendingDisconnect = connection
@@ -422,10 +422,10 @@ struct SettingsView: View {
             Toggle(isOn: aiCategorizationBinding) {
                 Label("Categorización con IA local (Apple Intelligence)", systemImage: "sparkles")
             }
-            HStack(spacing: 8) {
+            HStack(spacing: HuchaGrid.xs) {
                 Text("Apple Intelligence")
-                Spacer(minLength: 8)
-                HStack(spacing: 4) {
+                Spacer(minLength: HuchaGrid.xs)
+                HStack(spacing: HuchaGrid.micro) {
                     Image(systemName: viewModel.aiAvailabilitySystemImage)
                     Text(viewModel.aiAvailabilityLabel)
                 }

@@ -37,6 +37,20 @@ extension UIColor {
     }
 }
 
+// MARK: - Retícula espacial de 8 pt
+
+enum HuchaGrid {
+    static let unit: CGFloat = 8
+    static let micro: CGFloat = 4
+    static let xs: CGFloat = 8
+    static let sm: CGFloat = 16
+    static let md: CGFloat = 24
+    static let lg: CGFloat = 32
+    static let xl: CGFloat = 40
+    static let cardRadius: CGFloat = 16
+    static let heroRadius: CGFloat = 24
+}
+
 // MARK: - Superficie de tarjeta
 
 struct HuchaCardModifier: ViewModifier {
@@ -62,7 +76,7 @@ struct HuchaCardModifier: ViewModifier {
 
 extension View {
     /// Tarjeta nativa agrupada: superficie `secondarySystemGroupedBackground`, esquinas continuas y borde 0.5pt.
-    func huchaCard(padding: CGFloat = 16, cornerRadius: CGFloat = 20) -> some View {
+    func huchaCard(padding: CGFloat = HuchaGrid.sm, cornerRadius: CGFloat = HuchaGrid.cardRadius) -> some View {
         modifier(HuchaCardModifier(padding: padding, cornerRadius: cornerRadius))
     }
 }

@@ -29,7 +29,7 @@ struct HomeView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 16) {
+                VStack(spacing: HuchaGrid.md) {
                     if let syncBannerText {
                         MessageBanner(text: syncBannerText, style: .info)
                             .transition(.move(edge: .top).combined(with: .opacity))
@@ -54,9 +54,9 @@ struct HomeView: View {
 
                     loansQuickSummary
                 }
-                .padding(.horizontal, 16)
-                .padding(.top, 4)
-                .padding(.bottom, 28)
+                .padding(.horizontal, HuchaGrid.sm)
+                .padding(.top, HuchaGrid.xs)
+                .padding(.bottom, HuchaGrid.lg)
             }
             .background(Color.huchaBackground)
             .navigationTitle("Inicio")
@@ -98,8 +98,8 @@ struct HomeView: View {
         let accounts = activeConnections.flatMap(\.accounts)
         let liquidity = FinancialAnalytics.liquidity(of: accounts)
         let liabilities = FinancialAnalytics.liabilities(of: accounts)
-        return VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .center, spacing: 10) {
+        return VStack(alignment: .leading, spacing: HuchaGrid.sm) {
+            HStack(alignment: .center, spacing: HuchaGrid.sm) {
                 Text(HuchaFormat.currency(liquidity, masked: isDiscreet))
                     .font(.system(size: 40, weight: .bold, design: .rounded))
                     .monospacedDigit()
@@ -128,7 +128,7 @@ struct HomeView: View {
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(.secondary)
 
-            HStack(spacing: 14) {
+            HStack(spacing: HuchaGrid.sm) {
                 Label("\(activeConnections.count) \(activeConnections.count == 1 ? "banco" : "bancos")", systemImage: "building.columns.fill")
                 if liabilities > 0 {
                     Label("Deudas aparte: \(HuchaFormat.currency(liabilities, masked: isDiscreet))", systemImage: "creditcard.fill")
@@ -140,7 +140,7 @@ struct HomeView: View {
             .lineLimit(1)
             .minimumScaleFactor(0.8)
         }
-        .huchaCard(padding: 18)
+        .huchaCard(padding: HuchaGrid.md, cornerRadius: HuchaGrid.heroRadius)
     }
 
     // MARK: - Balance del mes
@@ -148,12 +148,12 @@ struct HomeView: View {
     private var monthBalanceCard: some View {
         let comparison = FinancialAnalytics.monthComparison(transactions: transactions, month: .now)
         let summary = comparison.current
-        return VStack(alignment: .leading, spacing: 12) {
+        return VStack(alignment: .leading, spacing: HuchaGrid.sm) {
             SectionHeader(
                 title: "Balance de \(HuchaFormat.monthYear(.now))",
                 subtitle: "Sin contar traspasos internos entre tus propias cuentas"
             )
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: HuchaGrid.micro) {
                 Text(HuchaFormat.currency(summary.net, showSign: true, masked: isDiscreet))
                     .font(.title2.weight(.bold))
                     .monospacedDigit()
@@ -165,7 +165,7 @@ struct HomeView: View {
                     .font(.caption.weight(.medium))
                     .foregroundStyle(.secondary)
             }
-            HStack(spacing: 8) {
+            HStack(spacing: HuchaGrid.xs) {
                 monthMetric(
                     title: "Ingresos",
                     symbol: "arrow.down.left.circle.fill",
@@ -182,7 +182,7 @@ struct HomeView: View {
                 )
             }
             if let descriptor = monthComparisonDescriptor(comparison) {
-                HStack(spacing: 6) {
+                HStack(spacing: HuchaGrid.xs) {
                     Image(systemName: descriptor.symbol)
                         .foregroundStyle(descriptor.tint)
                     Text(descriptor.text)
@@ -195,11 +195,11 @@ struct HomeView: View {
                 .accessibilityElement(children: .combine)
             }
             if !comparison.topCategories.isEmpty {
-                VStack(alignment: .leading, spacing: 6) {
+                VStack(alignment: .leading, spacing: HuchaGrid.xs) {
                     Text("Dónde más has gastado")
                         .font(.caption2.weight(.semibold))
                         .foregroundStyle(.secondary)
-                    HStack(spacing: 6) {
+                    HStack(spacing: HuchaGrid.xs) {
                         ForEach(comparison.topCategories.prefix(3)) { spend in
                             topCategoryChip(spend)
                         }
@@ -207,7 +207,7 @@ struct HomeView: View {
                 }
             }
             if summary.income > 0 && !isDiscreet {
-                HStack(spacing: 6) {
+                HStack(spacing: HuchaGrid.xs) {
                     Image(systemName: "chart.bar.fill")
                         .foregroundStyle(Color.huchaAccent)
                     Text("Este mes ahorras el \(HuchaFormat.percent(summary.savingsRate)) de tus ingresos.")
@@ -244,14 +244,14 @@ struct HomeView: View {
     }
 
     private func topCategoryChip(_ spend: CategorySpend) -> some View {
-        VStack(alignment: .leading, spacing: 3) {
+        VStack(alignment: .leading, spacing: HuchaGrid.micro) {
             Text(HuchaFormat.currency(spend.amount, masked: isDiscreet))
                 .font(.caption.weight(.bold))
                 .monospacedDigit()
                 .foregroundStyle(.primary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.65)
-            HStack(spacing: 3) {
+            HStack(spacing: HuchaGrid.micro) {
                 Image(systemName: spend.category.systemImage)
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(CategoryPalette.color(for: spend.category))
@@ -262,11 +262,11 @@ struct HomeView: View {
                     .minimumScaleFactor(0.65)
             }
         }
-        .padding(.horizontal, 8)
-        .padding(.vertical, 6)
+        .padding(.horizontal, HuchaGrid.xs)
+        .padding(.vertical, HuchaGrid.xs)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
+            RoundedRectangle(cornerRadius: HuchaGrid.cardRadius, style: .continuous)
                 .fill(Color.huchaTertiarySurface)
         )
         .accessibilityElement(children: .combine)
@@ -280,14 +280,14 @@ struct HomeView: View {
         masked: Bool,
         showSign: Bool = false
     ) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: HuchaGrid.micro) {
             Text(HuchaFormat.currency(amount, showSign: showSign, masked: masked))
                 .font(.subheadline.weight(.bold))
                 .monospacedDigit()
                 .foregroundStyle(.primary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
-            HStack(spacing: 4) {
+            HStack(spacing: HuchaGrid.micro) {
                 Image(systemName: symbol)
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(tint)
@@ -299,9 +299,9 @@ struct HomeView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(10)
+        .padding(HuchaGrid.xs)
         .background(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
+            RoundedRectangle(cornerRadius: HuchaGrid.cardRadius, style: .continuous)
                 .fill(Color.huchaTertiarySurface)
         )
         .accessibilityElement(children: .combine)
@@ -313,7 +313,7 @@ struct HomeView: View {
     private var alertsSection: some View {
         let alerts = viewModel.alerts(connections: connections, subscriptions: subscriptions)
         if !alerts.isEmpty {
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: HuchaGrid.sm) {
                 SectionHeader(title: "Avisos", subtitle: "Consentimientos PSD2 y próximos cobros")
                 ForEach(alerts) { alert in
                     if alert.kind == .subscriptionSoon {
@@ -340,13 +340,13 @@ struct HomeView: View {
             case .consentExpiring, .subscriptionSoon: return .huchaWarning
             }
         }()
-        return HStack(alignment: .top, spacing: 12) {
+        return HStack(alignment: .top, spacing: HuchaGrid.sm) {
             Image(systemName: alert.systemImage)
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(tint)
                 .frame(width: 32, height: 32)
                 .background(Circle().fill(tint.opacity(0.14)))
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: HuchaGrid.micro) {
                 Text(alert.title)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.primary)
@@ -360,7 +360,7 @@ struct HomeView: View {
                 Image(systemName: "chevron.right")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.tertiary)
-                    .padding(.top, 8)
+                    .padding(.top, HuchaGrid.xs)
             }
         }
         .contentShape(Rectangle())
@@ -373,7 +373,7 @@ struct HomeView: View {
         let bills = viewModel.upcomingBills(from: transactions)
         if !bills.isEmpty {
             let total = viewModel.upcomingBillsTotal(from: transactions)
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: HuchaGrid.sm) {
                 HStack(alignment: .top) {
                     SectionHeader(
                         title: "Próximos recibos",
@@ -402,9 +402,9 @@ struct HomeView: View {
     }
 
     private func upcomingBillRow(_ bill: UpcomingBill) -> some View {
-        HStack(alignment: .center, spacing: 12) {
+        HStack(alignment: .center, spacing: HuchaGrid.sm) {
             BrandLogoView(merchant: bill.merchantName, category: bill.category, size: 32)
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: HuchaGrid.micro) {
                 Text(bill.merchantName)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.primary)
@@ -415,14 +415,14 @@ struct HomeView: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }
-            Spacer(minLength: 8)
+            Spacer(minLength: HuchaGrid.xs)
             Text(HuchaFormat.currency(bill.estimatedAmount, masked: isDiscreet))
                 .font(.subheadline.weight(.bold))
                 .monospacedDigit()
                 .lineLimit(1)
                 .minimumScaleFactor(0.75)
         }
-        .padding(.vertical, 6)
+        .padding(.vertical, HuchaGrid.xs)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
     }
@@ -430,13 +430,13 @@ struct HomeView: View {
     // MARK: - Estado vacío
 
     private var emptyStateCard: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: HuchaGrid.sm) {
             EmptyStateView(
                 systemImage: "building.columns",
                 title: "Aún no hay bancos conectados",
                 message: "Conecta tu banco en modo solo lectura con Enable Banking o explora Libreta Digital con datos de ejemplo españoles."
             )
-            VStack(spacing: 10) {
+            VStack(spacing: HuchaGrid.sm) {
                 Button {
                     activateDemo()
                 } label: {
@@ -458,13 +458,13 @@ struct HomeView: View {
                 .controlSize(.large)
             }
         }
-        .huchaCard(padding: 18)
+        .huchaCard()
     }
 
     // MARK: - Mazo Wallet
     
     private var walletSection: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: HuchaGrid.sm) {
             SectionHeader(title: "Tus bancos", subtitle: "Toca una tarjeta para ver sus cuentas")
             VStack(spacing: activeConnections.count > 1 ? -96 : 0) {
                 ForEach(Array(activeConnections.enumerated()), id: \.element.id) { index, connection in
@@ -497,7 +497,7 @@ struct HomeView: View {
 
     private var bankPills: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
+            HStack(spacing: HuchaGrid.xs) {
                 bankPill(title: "Todos", isSelected: viewModel.selectedConnectionID == nil) {
                     withAnimation(.snappy(duration: 0.2)) { viewModel.selectConnection(nil) }
                 }
@@ -511,8 +511,8 @@ struct HomeView: View {
                     }
                 }
             }
-            .padding(.vertical, 2)
-            .padding(.horizontal, 2)
+            .padding(.vertical, HuchaGrid.micro)
+            .padding(.horizontal, HuchaGrid.micro)
         }
         .scrollClipDisabled()
         .accessibilityLabel("Filtrar movimientos por banco")
@@ -525,7 +525,7 @@ struct HomeView: View {
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
-            HStack(spacing: 6) {
+            HStack(spacing: HuchaGrid.xs) {
                 if let bankName {
                     BankLogoView(bankName: bankName, size: 20)
                 }
@@ -534,9 +534,9 @@ struct HomeView: View {
                     .foregroundStyle(isSelected ? Color.white : Color.primary)
                     .lineLimit(1)
             }
-            .padding(.leading, bankName == nil ? 14 : 8)
-            .padding(.trailing, 14)
-            .padding(.vertical, bankName == nil ? 8 : 6)
+            .padding(.leading, bankName == nil ? HuchaGrid.sm : HuchaGrid.xs)
+            .padding(.trailing, HuchaGrid.sm)
+            .padding(.vertical, HuchaGrid.xs)
             .background(
                 Capsule().fill(isSelected ? Color.huchaAccent : Color.huchaSurface)
             )
@@ -559,7 +559,7 @@ struct HomeView: View {
         let visible = viewModel.visibleRecentTransactions(allRecent, selectedBankID: viewModel.selectedConnectionID)
         let selectedName = activeConnections.first(where: { $0.id == viewModel.selectedConnectionID })?.aspspName
 
-        return VStack(alignment: .leading, spacing: 10) {
+        return VStack(alignment: .leading, spacing: HuchaGrid.sm) {
             HStack(alignment: .center) {
                 SectionHeader(
                     title: "Movimientos recientes",
@@ -607,7 +607,7 @@ struct HomeView: View {
                         }
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(Color.huchaAccent)
-                        .padding(.top, 10)
+                        .padding(.top, HuchaGrid.sm)
                     }
                     .buttonStyle(.plain)
                 }
@@ -625,14 +625,14 @@ struct HomeView: View {
             let total = viewModel.totalDebt(sorted)
             let activeCount = sorted.filter { !$0.summary.isPaidOff }.count
             let next = viewModel.nextLoanPayment(sorted)
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: HuchaGrid.sm) {
                 HStack(alignment: .center) {
                     SectionHeader(title: "Préstamos y deudas", subtitle: "Aparte de tu liquidez diaria")
                     Image(systemName: "building.columns.fill")
                         .foregroundStyle(Color.huchaAccent)
                 }
                 HStack(alignment: .firstTextBaseline) {
-                    VStack(alignment: .leading, spacing: 2) {
+                    VStack(alignment: .leading, spacing: HuchaGrid.micro) {
                         Text("Deuda pendiente")
                             .font(.caption)
                             .foregroundStyle(.secondary)
@@ -646,7 +646,7 @@ struct HomeView: View {
                         .foregroundStyle(.secondary)
                 }
                 if let next {
-                    HStack(alignment: .center, spacing: 8) {
+                    HStack(alignment: .center, spacing: HuchaGrid.xs) {
                         if next.loan.lender.isEmpty {
                             Image(systemName: "calendar.badge.clock")
                                 .foregroundStyle(Color.huchaWarning)
@@ -670,7 +670,7 @@ struct HomeView: View {
                     }
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Color.huchaAccent)
-                    .padding(.vertical, 4)
+                    .padding(.vertical, HuchaGrid.micro)
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
@@ -724,7 +724,7 @@ struct HomeView: View {
     // MARK: - Editor de alias personalizado
 
     private var customAliasEditor: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: HuchaGrid.sm) {
             HStack {
                 Text("Alias personalizado para \(aliasEditorAccount?.displayName ?? "")")
                     .font(.headline)
@@ -734,7 +734,7 @@ struct HomeView: View {
                 .textFieldStyle(.roundedBorder)
                 .frame(height: 44)
                 .multilineTextAlignment(.center)
-            HStack(spacing: 16) {
+            HStack(spacing: HuchaGrid.sm) {
                 Button("Cancelar") {
                     showCustomAliasEditor = false
                     aliasEditorAccount = nil
@@ -757,10 +757,10 @@ struct HomeView: View {
                 .buttonStyle(.borderedProminent)
             }
         }
-        .padding()
+        .padding(HuchaGrid.sm)
         .background(Color.huchaBackground)
-        .cornerRadius(16)
-        .padding(32)
+        .cornerRadius(HuchaGrid.cardRadius)
+        .padding(HuchaGrid.lg)
     }
 
 }

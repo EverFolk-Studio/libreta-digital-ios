@@ -58,14 +58,14 @@ struct TransactionRow: View {
     }
 
     var body: some View {
-        HStack(alignment: .center, spacing: 12) {
+        HStack(alignment: .center, spacing: HuchaGrid.sm) {
             if let brand = BrandLogoCatalog.brand(for: transaction) {
                 BrandLogoView(brand: brand, size: 38)
             } else {
                 CategoryBadge(category: transaction.category, isTransfer: transaction.isInternalTransfer)
             }
 
-            VStack(alignment: .leading, spacing: 3) {
+            VStack(alignment: .leading, spacing: HuchaGrid.micro) {
                 Text(transaction.displayTitle)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.primary)
@@ -85,24 +85,24 @@ struct TransactionRow: View {
                     Label("Traspaso interno", systemImage: "arrow.left.arrow.right")
                         .font(.caption2.weight(.medium))
                         .foregroundStyle(.secondary)
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 2)
+                        .padding(.horizontal, HuchaGrid.xs)
+                        .padding(.vertical, HuchaGrid.micro)
                         .background(Capsule().fill(Color.secondary.opacity(0.12)))
                 }
                 if transaction.isExcludedFromStats {
                     Label("Excluido", systemImage: "eye.slash")
                         .font(.caption2.weight(.medium))
                         .foregroundStyle(.secondary)
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 2)
+                        .padding(.horizontal, HuchaGrid.xs)
+                        .padding(.vertical, HuchaGrid.micro)
                         .background(Capsule().fill(Color.secondary.opacity(0.12)))
                         .accessibilityLabel("Excluido de estadísticas")
                 }
             }
 
-            Spacer(minLength: 8)
+            Spacer(minLength: HuchaGrid.xs)
 
-            VStack(alignment: .trailing, spacing: 3) {
+            VStack(alignment: .trailing, spacing: HuchaGrid.micro) {
                 Text(amountText)
                     .font(.subheadline.weight(.semibold))
                     .monospacedDigit()
@@ -115,7 +115,7 @@ struct TransactionRow: View {
                     .monospacedDigit()
             }
         }
-        .padding(.vertical, 6)
+        .padding(.vertical, HuchaGrid.xs)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
     }
@@ -129,7 +129,7 @@ struct EmptyStateView: View {
     let message: String
 
     var body: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: HuchaGrid.sm) {
             Image(systemName: systemImage)
                 .font(.system(size: 30, weight: .semibold))
                 .foregroundStyle(Color.huchaAccent)
@@ -144,7 +144,7 @@ struct EmptyStateView: View {
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 8)
+        .padding(.vertical, HuchaGrid.xs)
     }
 }
 
@@ -174,8 +174,8 @@ struct ConsentBadge: View {
             .font(.caption2.weight(.semibold))
             .labelStyle(.titleAndIcon)
             .foregroundStyle(tint)
-            .padding(.horizontal, 8)
-            .padding(.vertical, 4)
+            .padding(.horizontal, HuchaGrid.xs)
+            .padding(.vertical, HuchaGrid.micro)
             .background(Capsule().fill(tint.opacity(0.16)))
             .accessibilityLabel("Consentimiento: \(status.badgeText)")
     }
@@ -207,7 +207,7 @@ struct MessageBanner: View {
     let style: Style
 
     var body: some View {
-        HStack(alignment: .top, spacing: 8) {
+        HStack(alignment: .top, spacing: HuchaGrid.xs) {
             Image(systemName: style.symbol)
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(style.tint)
@@ -217,9 +217,9 @@ struct MessageBanner: View {
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
-        .padding(12)
+        .padding(HuchaGrid.sm)
         .background(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
+            RoundedRectangle(cornerRadius: HuchaGrid.cardRadius, style: .continuous)
                 .fill(style.tint.opacity(0.12))
         )
     }
@@ -232,7 +232,7 @@ struct SectionHeader: View {
     var subtitle: String?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: HuchaGrid.micro) {
             Text(title)
                 .font(.headline)
             if let subtitle {

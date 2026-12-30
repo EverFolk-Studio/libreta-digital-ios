@@ -127,7 +127,7 @@ struct TransactionsView: View {
 
     private var summarySection: some View {
         Section {
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: HuchaGrid.sm) {
                 HStack(alignment: .firstTextBaseline) {
                     Text("\(filtered.count) \(filtered.count == 1 ? "movimiento" : "movimientos")")
                         .font(.subheadline.weight(.semibold))
@@ -140,7 +140,7 @@ struct TransactionsView: View {
                         .buttonStyle(.borderless)
                     }
                 }
-                HStack(spacing: 8) {
+                HStack(spacing: HuchaGrid.xs) {
                     summaryChip(title: "Ingresos", amount: summary.income, tint: .huchaIncome)
                     summaryChip(title: "Gastos", amount: summary.expenses, tint: .huchaExpense)
                 }
@@ -187,20 +187,20 @@ struct TransactionsView: View {
                     MessageBanner(text: info, style: .info)
                 }
             }
-            .padding(.vertical, 2)
+            .padding(.vertical, HuchaGrid.micro)
         }
         .listRowBackground(Color.huchaSurface)
     }
 
     private func summaryChip(title: String, amount: Decimal, tint: Color) -> some View {
-        HStack(spacing: 6) {
+        HStack(spacing: HuchaGrid.xs) {
             Circle()
                 .fill(tint)
                 .frame(width: 8, height: 8)
             Text(title)
                 .font(.caption.weight(.medium))
             .foregroundStyle(.secondary)
-            Spacer(minLength: 4)
+            Spacer(minLength: HuchaGrid.micro)
             Text(HuchaFormat.currency(amount, masked: isDiscreet))
                 .font(.caption.weight(.bold))
                 .monospacedDigit()
@@ -208,11 +208,11 @@ struct TransactionsView: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
         }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 8)
+        .padding(.horizontal, HuchaGrid.xs)
+        .padding(.vertical, HuchaGrid.xs)
         .frame(maxWidth: .infinity)
         .background(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
+            RoundedRectangle(cornerRadius: HuchaGrid.cardRadius, style: .continuous)
                 .fill(Color.huchaTertiarySurface)
         )
     }
@@ -221,7 +221,7 @@ struct TransactionsView: View {
 
     private var emptySection: some View {
         Section {
-            VStack(spacing: 12) {
+            VStack(spacing: HuchaGrid.sm) {
                 EmptyStateView(
                     systemImage: viewModel.searchText.isEmpty ? "magnifyingglass" : "line.3.horizontal.decrease.circle",
                     title: transactions.isEmpty ? "Todavía no hay movimientos" : "Sin resultados",
@@ -236,7 +236,7 @@ struct TransactionsView: View {
                     .buttonStyle(.bordered)
                 }
             }
-            .padding(.vertical, 8)
+            .padding(.vertical, HuchaGrid.xs)
             .frame(maxWidth: .infinity)
         }
         .listRowBackground(Color.clear)
@@ -376,15 +376,15 @@ struct TransactionDetailView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 16) {
+                VStack(spacing: HuchaGrid.md) {
                     headerCard
                     detailsCard
                     statsExclusionCard
                     categoryEditorCard
                 }
-                .padding(.horizontal, 16)
-                .padding(.top, 8)
-                .padding(.bottom, 28)
+                .padding(.horizontal, HuchaGrid.sm)
+                .padding(.top, HuchaGrid.xs)
+                .padding(.bottom, HuchaGrid.lg)
             }
             .background(Color.huchaBackground)
             .navigationTitle("Detalle del movimiento")
@@ -409,7 +409,7 @@ struct TransactionDetailView: View {
     // MARK: Cabecera
 
     private var headerCard: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: HuchaGrid.sm) {
             CategoryBadge(category: transaction.category, isTransfer: transaction.isInternalTransfer, size: 56)
             Text(transaction.displayTitle)
                 .font(.title3.weight(.bold))
@@ -425,7 +425,7 @@ struct TransactionDetailView: View {
                 .foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity)
-        .huchaCard(padding: 18)
+        .huchaCard()
     }
 
     private var amountColor: Color {
@@ -438,34 +438,34 @@ struct TransactionDetailView: View {
     private var detailsCard: some View {
         VStack(alignment: .leading, spacing: 0) {
             detailRow(label: "Comercio", value: transaction.merchantName ?? transaction.displayTitle)
-            Divider().padding(.vertical, 8)
+            Divider().padding(.vertical, HuchaGrid.xs)
             detailRow(label: "Concepto", value: transaction.concept)
-            Divider().padding(.vertical, 8)
+            Divider().padding(.vertical, HuchaGrid.xs)
             detailRow(label: "Fecha contable", value: HuchaFormat.fullDate(transaction.bookingDate))
             if let valueDate = transaction.valueDate {
-                Divider().padding(.vertical, 8)
+                Divider().padding(.vertical, HuchaGrid.xs)
                 detailRow(label: "Fecha valor", value: HuchaFormat.fullDate(valueDate))
             }
-            Divider().padding(.vertical, 8)
+            Divider().padding(.vertical, HuchaGrid.xs)
             detailRow(label: "Cuenta", value: transaction.account?.displayName ?? "Sin cuenta")
-            Divider().padding(.vertical, 8)
+            Divider().padding(.vertical, HuchaGrid.xs)
             detailRow(label: "Banco", value: transaction.account?.connection?.aspspName ?? "—")
             if let iban = transaction.account?.maskedIBAN {
-                Divider().padding(.vertical, 8)
+                Divider().padding(.vertical, HuchaGrid.xs)
                 detailRow(label: "IBAN", value: iban)
             }
-            Divider().padding(.vertical, 8)
+            Divider().padding(.vertical, HuchaGrid.xs)
             detailRow(label: "Categoría actual", value: transaction.category.displayName)
             if transaction.isInternalTransfer {
-                Divider().padding(.vertical, 8)
+                Divider().padding(.vertical, HuchaGrid.xs)
                 detailRow(label: "Traspaso interno", value: "Sí · excluido de ingresos y gastos")
             }
             if let loan = transaction.loan {
-                Divider().padding(.vertical, 8)
+                Divider().padding(.vertical, HuchaGrid.xs)
                 detailRow(label: "Préstamo vinculado", value: loan.name)
             }
             if let status = transaction.statusRaw, !status.isEmpty {
-                Divider().padding(.vertical, 8)
+                Divider().padding(.vertical, HuchaGrid.xs)
                 detailRow(label: "Estado bancario", value: status)
             }
         }
@@ -473,7 +473,7 @@ struct TransactionDetailView: View {
     }
 
     private func detailRow(label: String, value: String) -> some View {
-        HStack(alignment: .top, spacing: 12) {
+        HStack(alignment: .top, spacing: HuchaGrid.sm) {
             Text(label)
                 .font(.footnote)
                 .foregroundStyle(.secondary)
@@ -503,7 +503,7 @@ struct TransactionDetailView: View {
     }
 
     private var statsExclusionCard: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: HuchaGrid.xs) {
             Toggle(isOn: isExcludedFromStatsBinding) {
                 Label("Excluir de estadísticas", systemImage: "eye.slash")
                     .font(.subheadline.weight(.medium))
@@ -518,10 +518,10 @@ struct TransactionDetailView: View {
     // MARK: Recategorización
 
     private var categoryEditorCard: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: HuchaGrid.sm) {
             SectionHeader(title: "Categoría", subtitle: "Cambia cómo se clasifica este movimiento")
 
-            HStack(spacing: 12) {
+            HStack(spacing: HuchaGrid.sm) {
                 CategoryBadge(category: selectedCategory, size: 34)
                 Picker("Categoría", selection: $selectedCategory) {
                     ForEach(TransactionCategory.allCases) { category in
@@ -532,15 +532,15 @@ struct TransactionDetailView: View {
                 .tint(.primary)
                 Spacer()
             }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 4)
+            .padding(.horizontal, HuchaGrid.sm)
+            .padding(.vertical, HuchaGrid.micro)
             .background(
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                RoundedRectangle(cornerRadius: HuchaGrid.cardRadius, style: .continuous)
                     .fill(Color.huchaTertiarySurface)
             )
 
             Toggle(isOn: $applyToMerchant) {
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: HuchaGrid.micro) {
                     Text("Aplicar siempre a este comercio")
                         .font(.subheadline.weight(.medium))
                     Text("Crea una regla local con «\(CategorizationEngine.merchantKey(for: transaction))» y recategoriza los movimientos pasados de este comercio.")
@@ -553,9 +553,9 @@ struct TransactionDetailView: View {
 
             // MARK: - Marca / Comercio visible
             Section("Marca / Comercio visible") {
-                HStack(spacing: 12) {
+                HStack(spacing: HuchaGrid.sm) {
                     if let brand = selectedBrand {
-                        HStack(spacing: 8) {
+                        HStack(spacing: HuchaGrid.xs) {
                             Image(systemName: "circle.fill")
                                 .font(.system(size: 10))
                                 .foregroundColor(.primary)
@@ -590,7 +590,7 @@ struct TransactionDetailView: View {
                     }
                     .buttonStyle(.plain)
                 }
-                .padding(.vertical, 4)
+                .padding(.vertical, HuchaGrid.micro)
 
                 Toggle("Aplicar siempre a este TPV / comercio", isOn: $applyToMerchant)
                     .font(.subheadline.weight(.medium))
@@ -598,7 +598,7 @@ struct TransactionDetailView: View {
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             }
-            .padding(.vertical, 4)
+            .padding(.vertical, HuchaGrid.micro)
 
             if let errorMessage {
                 MessageBanner(text: errorMessage, style: .error)
