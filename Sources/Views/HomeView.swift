@@ -99,11 +99,15 @@ struct HomeView: View {
         let liquidity = FinancialAnalytics.liquidity(of: accounts)
         let liabilities = FinancialAnalytics.liabilities(of: accounts)
         return VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .center) {
-                Text("Liquidez total disponible")
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(.secondary)
-                Spacer()
+            HStack(alignment: .center, spacing: 10) {
+                Text(HuchaFormat.currency(liquidity, masked: isDiscreet))
+                    .font(.system(size: 40, weight: .bold, design: .rounded))
+                    .monospacedDigit()
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
+                    .contentTransition(.numericText())
+                    .accessibilityLabel(isDiscreet ? "Liquidez oculta" : "Liquidez total disponible: \(HuchaFormat.currency(liquidity))")
+                Spacer(minLength: 0)
                 Button {
                     withAnimation(.snappy(duration: 0.2)) {
                         appState.isDiscreetMode.toggle()
@@ -120,13 +124,9 @@ struct HomeView: View {
                 .accessibilityValue(isDiscreet ? "Cifras ocultas" : "Cifras visibles")
             }
 
-            Text(HuchaFormat.currency(liquidity, masked: isDiscreet))
-                .font(.system(size: 38, weight: .bold, design: .rounded))
-                .monospacedDigit()
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
-                .contentTransition(.numericText())
-                .accessibilityLabel(isDiscreet ? "Liquidez oculta" : "Liquidez total disponible: \(HuchaFormat.currency(liquidity))")
+            Text("Liquidez total disponible")
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(.secondary)
 
             HStack(spacing: 14) {
                 Label("\(activeConnections.count) \(activeConnections.count == 1 ? "banco" : "bancos")", systemImage: "building.columns.fill")
@@ -153,6 +153,18 @@ struct HomeView: View {
                 title: "Balance de \(HuchaFormat.monthYear(.now))",
                 subtitle: "Sin contar traspasos internos entre tus propias cuentas"
             )
+            VStack(alignment: .leading, spacing: 2) {
+                Text(HuchaFormat.currency(summary.net, showSign: true, masked: isDiscreet))
+                    .font(.title2.weight(.bold))
+                    .monospacedDigit()
+                    .foregroundStyle(summary.net >= 0 ? Color.huchaIncome : Color.huchaWarning)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                    .contentTransition(.numericText())
+                Text("Ahorro neto")
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(.secondary)
+            }
             HStack(spacing: 8) {
                 monthMetric(
                     title: "Ingresos",
@@ -167,14 +179,6 @@ struct HomeView: View {
                     tint: .huchaExpense,
                     amount: summary.expenses,
                     masked: isDiscreet
-                )
-                monthMetric(
-                    title: "Ahorro neto",
-                    symbol: summary.net >= 0 ? "plus.circle.fill" : "minus.circle.fill",
-                    tint: summary.net >= 0 ? .huchaAccent : .huchaWarning,
-                    amount: summary.net,
-                    masked: isDiscreet,
-                    showSign: true
                 )
             }
             if let descriptor = monthComparisonDescriptor(comparison) {
@@ -241,22 +245,22 @@ struct HomeView: View {
 
     private func topCategoryChip(_ spend: CategorySpend) -> some View {
         VStack(alignment: .leading, spacing: 3) {
-            HStack(spacing: 3) {
-                Image(systemName: spend.category.systemImage)
-                    .font(.caption2.weight(.semibold))
-                    .foregroundStyle(CategoryPalette.color(for: spend.category))
-                Text(spend.category.displayName)
-                    .font(.caption2.weight(.medium))
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.65)
-            }
             Text(HuchaFormat.currency(spend.amount, masked: isDiscreet))
                 .font(.caption.weight(.bold))
                 .monospacedDigit()
                 .foregroundStyle(.primary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.65)
+            HStack(spacing: 3) {
+                Image(systemName: spend.category.systemImage)
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(CategoryPalette.color(for: spend.category))
+                Text(spend.category.displayName)
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.65)
+            }
         }
         .padding(.horizontal, 8)
         .padding(.vertical, 6)
@@ -276,18 +280,23 @@ struct HomeView: View {
         masked: Bool,
         showSign: Bool = false
     ) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Label(title, systemImage: symbol)
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(tint)
-                .lineLimit(1)
-                .minimumScaleFactor(0.75)
+        VStack(alignment: .leading, spacing: 4) {
             Text(HuchaFormat.currency(amount, showSign: showSign, masked: masked))
                 .font(.subheadline.weight(.bold))
                 .monospacedDigit()
                 .foregroundStyle(.primary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
+            HStack(spacing: 4) {
+                Image(systemName: symbol)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(tint)
+                Text(title)
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(10)

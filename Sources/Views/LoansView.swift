@@ -128,23 +128,23 @@ struct LoansView: View {
         return VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("Deuda pendiente total")
-                        .font(.subheadline.weight(.medium))
-                        .foregroundStyle(.secondary)
                     Text(HuchaFormat.currency(totalDebt, masked: isDiscreet))
                         .font(.system(size: 34, weight: .bold, design: .rounded))
                         .monospacedDigit()
                         .lineLimit(1)
                         .minimumScaleFactor(0.6)
+                    Text("Deuda pendiente total")
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.secondary)
                 }
                 Spacer()
                 VStack(alignment: .trailing, spacing: 3) {
-                    Text("Cuota mensual")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
                     Text(HuchaFormat.currency(totalMonthly, masked: isDiscreet))
                         .font(.subheadline.weight(.bold))
                         .monospacedDigit()
+                    Text("Cuota mensual")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                 }
             }
 

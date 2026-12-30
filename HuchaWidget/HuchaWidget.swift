@@ -180,17 +180,17 @@ private struct SmallWidgetView: View {
             VStack(alignment: .leading, spacing: 4) {
                 WidgetBrandHeader(isDiscreet: masked, allowsToggle: true)
 
-                Text("Liquidez total")
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                    .padding(.top, 2)
-
                 Text(WidgetFormat.currency(summary.totalLiquidity, masked: masked))
                     .font(.system(size: 22, weight: .bold, design: .rounded))
                     .monospacedDigit()
                     .minimumScaleFactor(0.5)
                     .lineLimit(1)
                     .foregroundStyle(.primary)
+                    .padding(.top, 2)
+
+                Text("Liquidez total")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
 
                 Spacer(minLength: 4)
 
@@ -226,16 +226,16 @@ private struct MediumWidgetView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     WidgetBrandHeader(isDiscreet: masked, allowsToggle: true)
 
-                    Text("Liquidez total")
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                        .padding(.top, 2)
-
                     Text(WidgetFormat.currency(summary.totalLiquidity, masked: masked))
                         .font(.system(size: 24, weight: .bold, design: .rounded))
                         .monospacedDigit()
                         .minimumScaleFactor(0.55)
                         .lineLimit(1)
+                        .padding(.top, 2)
+
+                    Text("Liquidez total")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
 
                     Spacer(minLength: 2)
 
