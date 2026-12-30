@@ -28,8 +28,24 @@ struct RootView: View {
         #endif
         return .home
     }()
+    @Query private var connections: [BankConnection]
+    @AppStorage("didDismissWelcomeHero") private var didDismissWelcomeHero = false
+
     @State private var isShowingSettings = false
     @State private var didBootstrap = false
+    @State private var welcomeErrorMessage: String?
+
+    private var isLaunchedWithTabArgument: Bool {
+        #if DEBUG
+        return ProcessInfo.processInfo.arguments.contains("-tab")
+        #else
+        return false
+        #endif
+    }
+
+    private var shouldShowWelcomeHero: Bool {
+        connections.isEmpty && !didDismissWelcomeHero && !isLaunchedWithTabArgument
+    }
 
     var body: some View {
         ZStack {
@@ -52,14 +68,51 @@ struct RootView: View {
             }
             .tint(.huchaAccent)
 
+            if shouldShowWelcomeHero {
+                WelcomeHeroView(
+                    onConnectBank: {
+                        didDismissWelcomeHero = true
+                        isShowingSettings = true
+                    },
+                    onTryDemo: {
+                        do {
+                            try appState.activateDemo(context: modelContext)
+                            didDismissWelcomeHero = true
+                        } catch {
+                            welcomeErrorMessage = "No se pudieron cargar los datos demo: \(error.localizedDescription)"
+                        }
+                    },
+                    onExplore: {
+                        didDismissWelcomeHero = true
+                    }
+                )
+                .transition(.opacity)
+                .zIndex(5)
+            }
+
             if appState.isLocked {
                 LockScreenView()
                     .transition(.opacity)
                     .zIndex(10)
             }
         }
+        .environment(\.huchaNightAmbient, appState.isNightAmbientEnabled)
+        .preferredColorScheme(appState.isNightAmbientEnabled ? .dark : nil)
         .sheet(isPresented: $isShowingSettings) {
             SettingsView()
+                .environment(\.huchaNightAmbient, appState.isNightAmbientEnabled)
+                .preferredColorScheme(appState.isNightAmbientEnabled ? .dark : nil)
+        }
+        .alert(
+            "Modo Demo",
+            isPresented: Binding(
+                get: { welcomeErrorMessage != nil },
+                set: { if !$0 { welcomeErrorMessage = nil } }
+            )
+        ) {
+            Button("Entendido", role: .cancel) { welcomeErrorMessage = nil }
+        } message: {
+            Text(welcomeErrorMessage ?? "")
         }
         .onOpenURL { url in
             _ = appState.handleIncomingURL(url)

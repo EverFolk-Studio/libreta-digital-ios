@@ -52,16 +52,16 @@ struct WalletBankCard: View {
                             )
                         VStack(alignment: .leading, spacing: 3) {
                             Text(connection.aspspName)
-                                .font(.title3.weight(.bold))
+                                .font(HuchaType.title(.bold))
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.8)
                             Text(accountCountText)
-                                .font(.caption)
+                                .font(HuchaType.caption)
                                 .opacity(0.82)
                         }
                         Spacer(minLength: 8)
                         Text(HuchaFormat.currency(headlineAmount, masked: isDiscreet))
-                            .font(.subheadline.weight(.bold))
+                            .font(HuchaType.body(.bold))
                             .monospacedDigit()
                             .lineLimit(1)
                             .foregroundStyle(showsLiquidity ? Color.white.opacity(0.95) : Color(hex: 0xFECACA))
@@ -69,10 +69,10 @@ struct WalletBankCard: View {
 
                     VStack(alignment: .leading, spacing: 2) {
                         Text(headlineCaption)
-                            .font(.caption)
+                            .font(HuchaType.caption)
                             .opacity(0.78)
                         Text(HuchaFormat.currency(headlineAmount, masked: isDiscreet))
-                            .font(.system(size: 28, weight: .bold, design: .rounded))
+                            .font(HuchaType.hero)
                             .monospacedDigit()
                             .lineLimit(1)
                             .minimumScaleFactor(0.7)
@@ -81,14 +81,14 @@ struct WalletBankCard: View {
 
                     HStack(spacing: 8) {
                         Label(connection.consentStatus.badgeText, systemImage: consentSymbol)
-                            .font(.caption2.weight(.semibold))
+                            .font(HuchaType.caption(.semibold))
                             .foregroundStyle(consentTint)
                             .padding(.horizontal, 8)
                             .padding(.vertical, 4)
                             .background(Capsule().fill(Color.black.opacity(0.22)))
                         Spacer(minLength: 4)
                         Label(HuchaFormat.syncLabel(connection.lastSyncedAt), systemImage: "arrow.triangle.2.circlepath")
-                            .font(.caption2.weight(.medium))
+                            .font(HuchaType.caption(.medium))
                             .opacity(0.82)
                             .lineLimit(1)
                     }
@@ -104,7 +104,7 @@ struct WalletBankCard: View {
             HStack {
                 Spacer()
                 Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
-                    .font(.caption.weight(.bold))
+                    .font(HuchaType.caption(.bold))
                     .foregroundStyle(.white.opacity(0.85))
                     .padding(.trailing, 18)
                     .padding(.bottom, 10)
@@ -145,13 +145,13 @@ struct WalletBankCard: View {
     private func accountRow(_ account: BankAccount) -> some View {
         HStack(spacing: 10) {
             Image(systemName: account.kind.systemImage)
-                .font(.caption.weight(.semibold))
+                .font(HuchaType.caption(.semibold))
                 .frame(width: 28, height: 28)
                 .background(Circle().fill(Color.white.opacity(0.16)))
             VStack(alignment: .leading, spacing: 1) {
                 HStack(spacing: 4) {
                     Text(account.displayName)
-                        .font(.footnote.weight(.semibold))
+                        .font(HuchaType.body(.semibold))
                         .lineLimit(1)
                     if account.customAlias != nil {
                         Button {
@@ -159,7 +159,7 @@ struct WalletBankCard: View {
                             account.customAlias = nil
                         } label: {
                             Image(systemName: "clear.fill")
-                                .font(.caption2)
+                                .font(HuchaType.caption)
                                 .foregroundStyle(.red)
                                 .frame(width: 22, height: 22)
                         }
@@ -167,20 +167,20 @@ struct WalletBankCard: View {
                     }
                     Button(action: { onShowCustomAlias(account) }) {
                         Image(systemName: "pencil")
-                            .font(.caption2)
+                            .font(HuchaType.caption)
                             .foregroundStyle(.primary)
                             .frame(width: 22, height: 22)
                     }
                     .buttonStyle(.plain)
                 }
                 Text(accountSubtitle(account))
-                    .font(.caption2)
+                    .font(HuchaType.caption)
                     .opacity(0.78)
                     .lineLimit(1)
             }
             Spacer(minLength: 6)
             Text(HuchaFormat.currency(account.balance, currencyCode: account.currencyCode, masked: isDiscreet))
-                .font(.footnote.weight(.bold))
+                .font(HuchaType.body(.bold))
                 .monospacedDigit()
                 .foregroundStyle(account.isLiability ? Color(hex: 0xFECACA) : Color.white)
                 .lineLimit(1)

@@ -51,33 +51,228 @@ enum HuchaGrid {
     static let heroRadius: CGFloat = 24
 }
 
-// MARK: - Superficie de tarjeta
+// MARK: - Escala tipográfica estricta de 4 niveles
 
-struct HuchaCardModifier: ViewModifier {
+enum HuchaType {
+    /// Cifras protagonistas: liquidez total, coste mensual, deuda total y saldo Wallet.
+    static let hero: Font = .system(size: 36, weight: .bold, design: .rounded)
+
+    static func title(_ weight: Font.Weight = .bold) -> Font {
+        .title3.weight(weight)
+    }
+
+    static let title: Font = .title3.weight(.bold)
+
+    static func body(_ weight: Font.Weight = .regular) -> Font {
+        .subheadline.weight(weight)
+    }
+
+    static let body: Font = .subheadline
+    static let bodyMonospaced: Font = .subheadline.monospaced()
+
+    static func caption(_ weight: Font.Weight = .regular) -> Font {
+        .caption.weight(weight)
+    }
+
+    static let caption: Font = .caption
+}
+
+// MARK: - Fondo ambiental y superficies de vidrio
+
+struct HuchaNightAmbientKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    var huchaNightAmbient: Bool {
+        get { self[HuchaNightAmbientKey.self] }
+        set { self[HuchaNightAmbientKey.self] = newValue }
+    }
+}
+
+struct HuchaBackdropModifier: ViewModifier {
     @Environment(\.colorScheme) private var colorScheme
-
-    var padding: CGFloat
-    var cornerRadius: CGFloat
+    @Environment(\.huchaNightAmbient) private var isNightAmbient
 
     func body(content: Content) -> some View {
         content
+            .background {
+                ZStack {
+                    if isNightAmbient {
+                        Color(hex: 0x050810)
+                        GeometryReader { proxy in
+                            let span = max(proxy.size.width, proxy.size.height)
+                            // Resplandor lunar cobalto desde la esquina superior derecha.
+                            RadialGradient(
+                                colors: [
+                                    Color(hex: 0x2563EB).opacity(0.24),
+                                    .clear
+                                ],
+                                center: .topTrailing,
+                                startRadius: 0,
+                                endRadius: span * 0.85
+                            )
+                            // Rebote ambiental esmeralda suave en el centro-izquierda.
+                            RadialGradient(
+                                colors: [
+                                    Color(hex: 0x10B981).opacity(0.14),
+                                    .clear
+                                ],
+                                center: UnitPoint(x: 0, y: 0.55),
+                                startRadius: 0,
+                                endRadius: span * 0.75
+                            )
+                            // Relleno cálido de ángulo bajo.
+                            RadialGradient(
+                                colors: [
+                                    Color(hex: 0xF59E0B).opacity(0.05),
+                                    .clear
+                                ],
+                                center: .bottomLeading,
+                                startRadius: 0,
+                                endRadius: span * 0.9
+                            )
+                            // Viñeta suave para simular baja luminosidad nocturna.
+                            RadialGradient(
+                                colors: [
+                                    .clear,
+                                    Color.black.opacity(0.45)
+                                ],
+                                center: .center,
+                                startRadius: span * 0.25,
+                                endRadius: span * 0.75
+                            )
+                        }
+                    } else {
+                        Color.huchaBackground
+                        GeometryReader { proxy in
+                            let span = max(proxy.size.width, proxy.size.height)
+                            RadialGradient(
+                                colors: [
+                                    Color.huchaAccent.opacity(colorScheme == .dark ? 0.16 : 0.08),
+                                    .clear
+                                ],
+                                center: .topTrailing,
+                                startRadius: 0,
+                                endRadius: span * 0.95
+                            )
+                            RadialGradient(
+                                colors: [
+                                    Color.huchaIncome.opacity(colorScheme == .dark ? 0.10 : 0.05),
+                                    .clear
+                                ],
+                                center: UnitPoint(x: 0, y: 0.55),
+                                startRadius: 0,
+                                endRadius: span * 0.85
+                            )
+                        }
+                    }
+                }
+                .clipped()
+                .ignoresSafeArea()
+            }
+    }
+}
+
+struct HuchaCardModifier: ViewModifier {
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.huchaNightAmbient) private var isNightAmbient
+
+    var padding: CGFloat
+    var cornerRadius: CGFloat
+    var elevated: Bool = false
+
+    func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        content
             .padding(padding)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(
-                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                    .fill(Color.huchaSurface)
+            .background {
+                shape
+                    .fill(elevated ? AnyShapeStyle(.thinMaterial) : AnyShapeStyle(.ultraThinMaterial))
+                    .overlay(
+                        shape.fill(Color.huchaSurface.opacity(colorScheme == .dark ? 0.45 : 0.65))
+                    )
+            }
+            .overlay {
+                shape
+                    .strokeBorder(
+                        LinearGradient(
+                            colors: [
+                                Color.white.opacity(isNightAmbient ? 0.28 : (colorScheme == .dark ? 0.24 : 0.80)),
+                                Color.white.opacity(isNightAmbient ? 0.04 : (colorScheme == .dark ? 0.05 : 0.20))
+                            ],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        ),
+                        lineWidth: 0.75
+                    )
+            }
+            .shadow(
+                color: Color.black.opacity(isNightAmbient ? 0.50 : (colorScheme == .dark ? 0.32 : 0.06)),
+                radius: elevated ? 18 : 12,
+                x: 0,
+                y: elevated ? 8 : 5
             )
-            .overlay(
-                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                    .strokeBorder(Color.primary.opacity(colorScheme == .dark ? 0.12 : 0.05), lineWidth: 0.5)
+    }
+}
+
+struct HuchaGlassInsetModifier: ViewModifier {
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.huchaNightAmbient) private var isNightAmbient
+
+    var cornerRadius: CGFloat = HuchaGrid.xs
+
+    func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        content
+            .background {
+                shape
+                    .fill(.ultraThinMaterial)
+                    .overlay(
+                        shape.fill(Color.white.opacity(colorScheme == .dark ? 0.05 : 0.18))
+                    )
+            }
+            .overlay {
+                shape.strokeBorder(
+                    LinearGradient(
+                        colors: [
+                            Color.white.opacity(isNightAmbient ? 0.28 : (colorScheme == .dark ? 0.14 : 0.55)),
+                            Color.white.opacity(isNightAmbient ? 0.04 : (colorScheme == .dark ? 0.14 : 0.55))
+                        ],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    ),
+                    lineWidth: 0.5
+                )
+            }
+            .shadow(
+                color: Color.black.opacity(isNightAmbient ? 0.50 : 0),
+                radius: isNightAmbient ? 10 : 0,
+                x: 0,
+                y: isNightAmbient ? 4 : 0
             )
     }
 }
 
 extension View {
-    /// Tarjeta nativa agrupada: superficie `secondarySystemGroupedBackground`, esquinas continuas y borde 0.5pt.
-    func huchaCard(padding: CGFloat = HuchaGrid.sm, cornerRadius: CGFloat = HuchaGrid.cardRadius) -> some View {
-        modifier(HuchaCardModifier(padding: padding, cornerRadius: cornerRadius))
+    /// Fondo agrupado con dos resplandores radiales ambientales para refractar el vidrio de las tarjetas.
+    func huchaBackdrop() -> some View {
+        modifier(HuchaBackdropModifier())
+    }
+
+    /// Tarjeta de vidrio esmerilado con material, velo de superficie, borde especular y sombra flotante.
+    func huchaCard(
+        padding: CGFloat = HuchaGrid.sm,
+        cornerRadius: CGFloat = HuchaGrid.cardRadius,
+        elevated: Bool = false
+    ) -> some View {
+        modifier(HuchaCardModifier(padding: padding, cornerRadius: cornerRadius, elevated: elevated))
+    }
+
+    /// Capa de vidrio translúcido anidada para métricas y chips dentro de una tarjeta.
+    func huchaGlassInset(cornerRadius: CGFloat = HuchaGrid.xs) -> some View {
+        modifier(HuchaGlassInsetModifier(cornerRadius: cornerRadius))
     }
 }
 

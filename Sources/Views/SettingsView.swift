@@ -58,6 +58,8 @@ struct SettingsView: View {
                 backupSection
                 aboutSection
             }
+            .scrollContentBackground(.hidden)
+            .huchaBackdrop()
             .navigationTitle("Ajustes")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -172,11 +174,24 @@ struct SettingsView: View {
             Toggle(isOn: notificationsBinding) {
                 Label("Notificaciones locales", systemImage: "bell.badge.fill")
             }
+            Toggle(isOn: nightAmbientBinding) {
+                Label("Iluminación nocturna ambiental", systemImage: "moon.stars.fill")
+            }
+            Text("Simula luz ambiental nocturna sobre las superficies de vidrio.")
+                .font(HuchaType.caption)
+                .foregroundStyle(.secondary)
         } header: {
             Text("Privacidad y seguridad")
         } footer: {
             Text(biometricFootnote)
         }
+    }
+
+    private var nightAmbientBinding: Binding<Bool> {
+        Binding(
+            get: { appState.isNightAmbientEnabled },
+            set: { appState.isNightAmbientEnabled = $0 }
+        )
     }
 
     private var biometricFootnote: String {
@@ -271,7 +286,7 @@ struct SettingsView: View {
         Section {
             if connections.isEmpty {
                 Text("Todavía no hay bancos conectados. Usa el Modo Demo para probar la app o configura Enable Banking.")
-                    .font(.footnote)
+                    .font(HuchaType.body)
                     .foregroundStyle(.secondary)
             } else {
                 ForEach(connections, id: \.id) { connection in
@@ -291,10 +306,10 @@ struct SettingsView: View {
 
             VStack(alignment: .leading, spacing: HuchaGrid.micro) {
                 Text(connection.aspspName)
-                    .font(.subheadline.weight(.semibold))
+                    .font(HuchaType.body(.semibold))
                     .lineLimit(1)
                 Text(bankSubtitle(connection))
-                    .font(.caption)
+                    .font(HuchaType.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
             }
@@ -319,7 +334,7 @@ struct SettingsView: View {
                 }
             } label: {
                 Image(systemName: "ellipsis.circle")
-                    .font(.title3)
+                    .font(HuchaType.title)
                     .foregroundStyle(.secondary)
             }
             .buttonStyle(.plain)
@@ -347,7 +362,7 @@ struct SettingsView: View {
         Section {
             if hasDemoConnections {
                 Label("Modo Demo activo", systemImage: "checkmark.seal.fill")
-                    .font(.subheadline.weight(.medium))
+                    .font(HuchaType.body(.medium))
                     .foregroundStyle(Color.huchaIncome)
                 Button(role: .destructive) {
                     viewModel.removeDemoData(appState: appState, context: modelContext)
@@ -374,7 +389,7 @@ struct SettingsView: View {
         Section {
             LabeledContent("Credenciales") {
                 Text(viewModel.hasSavedCredentials ? "Guardadas en Keychain" : "Sin configurar")
-                    .font(.footnote.weight(.semibold))
+                    .font(HuchaType.body(.semibold))
                     .foregroundStyle(viewModel.hasSavedCredentials ? Color.huchaIncome : Color.secondary)
             }
             Button {
@@ -414,7 +429,7 @@ struct SettingsView: View {
                     Label("Reglas de categorización", systemImage: "tag.fill")
                     Spacer()
                     Text("\(rules.count)")
-                        .font(.footnote.weight(.semibold))
+                        .font(HuchaType.body(.semibold))
                         .foregroundStyle(.secondary)
                         .monospacedDigit()
                 }
@@ -429,7 +444,7 @@ struct SettingsView: View {
                     Image(systemName: viewModel.aiAvailabilitySystemImage)
                     Text(viewModel.aiAvailabilityLabel)
                 }
-                .font(.caption.weight(.semibold))
+                .font(HuchaType.caption(.semibold))
                 .foregroundStyle(viewModel.isAppleIntelligenceAvailable ? Color.huchaIncome : Color.secondary)
                 .multilineTextAlignment(.trailing)
             }
@@ -475,7 +490,7 @@ struct SettingsView: View {
             }
             LabeledContent("Último backup automático") {
                 Text(lastAutoBackupDate.map { "\(HuchaFormat.dayMonthYear($0)), \(HuchaFormat.time($0))" } ?? "Todavía no hay")
-                    .font(.footnote.weight(.semibold))
+                    .font(HuchaType.body(.semibold))
                     .foregroundStyle(.secondary)
             }
             Button {

@@ -45,13 +45,13 @@ struct EnableBankingWizardView: View {
                         HStack(spacing: 10) {
                             ProgressView()
                             Text("Conectando con \(viewModel.connectingASPSPName ?? "el banco")… Autoriza el acceso y vuelve a Libreta Digital.")
-                                .font(.footnote)
+                                .font(HuchaType.body)
                                 .foregroundStyle(.secondary)
                             Spacer()
                             Button("Cancelar") {
                                 appState.authSessionManager.cancelPendingAuthorization()
                             }
-                            .font(.caption.weight(.semibold))
+                            .font(HuchaType.caption(.semibold))
                         }
                     }
                 }
@@ -107,7 +107,7 @@ struct EnableBankingWizardView: View {
             TextField("Application ID", text: $viewModel.applicationIdInput)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
-                .font(.footnote.monospaced())
+                .font(HuchaType.bodyMonospaced)
 
             Button {
                 isImportingPEM = true
@@ -128,7 +128,7 @@ struct EnableBankingWizardView: View {
                     viewModel.saveCredentials(keychain: appState.keychain)
                 } label: {
                     Label("Guardar credenciales", systemImage: "lock.fill")
-                        .font(.subheadline.weight(.semibold))
+                        .font(HuchaType.body(.semibold))
                 }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.small)
@@ -140,7 +140,7 @@ struct EnableBankingWizardView: View {
                         viewModel.removeCredentials(keychain: appState.keychain)
                     } label: {
                         Label("Quitar", systemImage: "trash")
-                            .font(.subheadline.weight(.semibold))
+                            .font(HuchaType.body(.semibold))
                     }
                     .buttonStyle(.bordered)
                     .controlSize(.small)
@@ -202,7 +202,7 @@ struct EnableBankingWizardView: View {
                     }
                 } label: {
                     Label(viewModel.aspsps.isEmpty ? "Cargar bancos españoles" : "Recargar bancos", systemImage: "arrow.clockwise")
-                        .font(.subheadline.weight(.semibold))
+                        .font(HuchaType.body(.semibold))
                 }
                 .buttonStyle(.bordered)
                 .controlSize(.small)
@@ -214,7 +214,7 @@ struct EnableBankingWizardView: View {
                     ProgressView()
                 } else if !viewModel.aspsps.isEmpty {
                     Text("\(viewModel.filteredASPSPs.count) de \(viewModel.aspsps.count)")
-                        .font(.caption.weight(.semibold))
+                        .font(HuchaType.caption(.semibold))
                         .foregroundStyle(.secondary)
                         .monospacedDigit()
                 }
@@ -238,7 +238,7 @@ struct EnableBankingWizardView: View {
                     if !viewModel.mainASPSPs.isEmpty {
                         HStack {
                             Text("Principales bancos en España")
-                                .font(.subheadline.weight(.semibold))
+                                .font(HuchaType.body(.semibold))
                             Spacer()
                         }
                         .padding(.vertical, 4)
@@ -271,7 +271,7 @@ struct EnableBankingWizardView: View {
                     // MARK: - Modo con texto de búsqueda: resultados filtrados directos
                     if viewModel.filteredASPSPs.isEmpty {
                         Text("Ningún banco coincide con «\(viewModel.aspspSearchText)».")
-                            .font(.footnote)
+                            .font(HuchaType.body)
                             .foregroundStyle(.secondary)
                     } else {
                         ForEach(viewModel.filteredASPSPs) { aspsp in
@@ -289,11 +289,11 @@ struct EnableBankingWizardView: View {
                 // No hay bancos cargados aún
                 if searchTrimmed.isEmpty {
                     Text("Carga el catálogo de bancos para ver la lista.")
-                        .font(.footnote)
+                        .font(HuchaType.body)
                         .foregroundStyle(.secondary)
                 } else {
                     Text("Ningún banco coincide con «\(viewModel.aspspSearchText)».")
-                        .font(.footnote)
+                        .font(HuchaType.body)
                         .foregroundStyle(.secondary)
                 }
             }
@@ -312,10 +312,10 @@ struct EnableBankingWizardView: View {
             BankLogoView(bankName: aspsp.name, size: 38)
             VStack(alignment: .leading, spacing: 2) {
                 Text(aspsp.name)
-                    .font(.subheadline.weight(.semibold))
+                    .font(HuchaType.body(.semibold))
                     .foregroundStyle(.primary)
                 Text(aspsp.beta == true ? "\(aspsp.country) · Beta" : aspsp.country)
-                    .font(.caption)
+                    .font(HuchaType.caption)
                     .foregroundStyle(.secondary)
             }
             Spacer(minLength: 6)
@@ -323,7 +323,7 @@ struct EnableBankingWizardView: View {
                 ProgressView()
             } else {
                 Image(systemName: "chevron.right")
-                    .font(.caption.weight(.semibold))
+                    .font(HuchaType.caption(.semibold))
                     .foregroundStyle(.tertiary)
             }
         }

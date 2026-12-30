@@ -66,6 +66,14 @@ final class AppState {
         }
     }
 
+    /// Iluminación nocturna ambiental sobre las superficies de vidrio. Activa por defecto.
+    var isNightAmbientEnabled: Bool {
+        didSet {
+            guard oldValue != isNightAmbientEnabled else { return }
+            UserDefaults.standard.set(isNightAmbientEnabled, forKey: AppStorageKeys.nightAmbientEnabled)
+        }
+    }
+
     var isLocked: Bool = false
 
     // MARK: - Servicios
@@ -91,6 +99,7 @@ final class AppState {
             ?? SmartCategorizer.defaultAIEnabled
         self.notificationsEnabled = defaults.bool(forKey: AppStorageKeys.notificationsEnabled)
         self.autoBackupEnabled = defaults.object(forKey: AppStorageKeys.autoBackupEnabled) as? Bool ?? true
+        self.isNightAmbientEnabled = defaults.object(forKey: AppStorageKeys.nightAmbientEnabled) as? Bool ?? true
         self.syncCoordinator = SyncCoordinator(keychain: keychain)
         self.biometricService = BiometricAuthService()
         self.authSessionManager = BankAuthSessionManager()

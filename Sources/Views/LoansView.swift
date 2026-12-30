@@ -42,7 +42,7 @@ struct LoansView: View {
                                 viewModel.beginCreating()
                             } label: {
                                 Label("Añadir", systemImage: "plus.circle.fill")
-                                    .font(.footnote.weight(.semibold))
+                                    .font(HuchaType.body(.semibold))
                             }
                             .buttonStyle(.borderless)
                             .accessibilityLabel("Añadir préstamo manual")
@@ -77,7 +77,7 @@ struct LoansView: View {
                 .padding(.top, HuchaGrid.xs)
                 .padding(.bottom, HuchaGrid.lg)
             }
-            .background(Color.huchaBackground)
+            .huchaBackdrop()
             .navigationTitle("Préstamos")
             .settingsToolbar(isShowingSettings: $isShowingSettings)
             .refreshable {
@@ -108,7 +108,7 @@ struct LoansView: View {
                 viewModel.beginCreating()
             } label: {
                 Label("Añadir préstamo manual", systemImage: "plus")
-                    .font(.subheadline.weight(.semibold))
+                    .font(HuchaType.body(.semibold))
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
@@ -129,21 +129,21 @@ struct LoansView: View {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: HuchaGrid.micro) {
                     Text(HuchaFormat.currency(totalDebt, masked: isDiscreet))
-                        .font(.system(size: 34, weight: .bold, design: .rounded))
+                        .font(HuchaType.hero)
                         .monospacedDigit()
                         .lineLimit(1)
                         .minimumScaleFactor(0.6)
                     Text("Deuda pendiente total")
-                        .font(.subheadline.weight(.medium))
+                        .font(HuchaType.body(.medium))
                         .foregroundStyle(.secondary)
                 }
                 Spacer()
                 VStack(alignment: .trailing, spacing: HuchaGrid.micro) {
                     Text(HuchaFormat.currency(totalMonthly, masked: isDiscreet))
-                        .font(.subheadline.weight(.bold))
+                        .font(HuchaType.body(.bold))
                         .monospacedDigit()
                     Text("Cuota mensual")
-                        .font(.caption)
+                        .font(HuchaType.caption)
                         .foregroundStyle(.secondary)
                 }
             }
@@ -163,7 +163,7 @@ struct LoansView: View {
                 HStack(alignment: .center, spacing: HuchaGrid.sm) {
                     if next.loan.lender.isEmpty {
                         Image(systemName: LoanCard.iconName(for: next.loan))
-                            .font(.subheadline.weight(.semibold))
+                            .font(HuchaType.body(.semibold))
                             .foregroundStyle(Color.huchaAccent)
                             .frame(width: 32, height: 32)
                             .background(Circle().fill(Color.huchaAccent.opacity(0.12)))
@@ -172,9 +172,9 @@ struct LoansView: View {
                     }
                     VStack(alignment: .leading, spacing: HuchaGrid.micro) {
                         Text(next.loan.name)
-                            .font(.footnote.weight(.semibold))
+                            .font(HuchaType.body(.semibold))
                         Text("\(HuchaFormat.fullDate(next.date)) · \(HuchaFormat.currency(next.loan.summary.monthlyPayment, masked: isDiscreet))")
-                            .font(.caption)
+                            .font(HuchaType.caption)
                             .foregroundStyle(.secondary)
                             .monospacedDigit()
                     }
@@ -182,20 +182,20 @@ struct LoansView: View {
                 }
             }
         }
-        .huchaCard(padding: HuchaGrid.md, cornerRadius: HuchaGrid.heroRadius)
+        .huchaCard(padding: HuchaGrid.md, cornerRadius: HuchaGrid.heroRadius, elevated: true)
     }
 
     private func statPill(title: String, value: String, symbol: String, tint: Color) -> some View {
         HStack(spacing: HuchaGrid.xs) {
             Image(systemName: symbol)
-                .font(.footnote.weight(.semibold))
+                .font(HuchaType.body(.semibold))
                 .foregroundStyle(tint)
             VStack(alignment: .leading, spacing: HuchaGrid.micro) {
                 Text(title)
-                    .font(.caption2)
+                    .font(HuchaType.caption)
                     .foregroundStyle(.secondary)
                 Text(value)
-                    .font(.subheadline.weight(.bold))
+                    .font(HuchaType.body(.bold))
                     .lineLimit(1)
                     .minimumScaleFactor(0.75)
             }
@@ -203,19 +203,16 @@ struct LoansView: View {
         }
         .padding(HuchaGrid.xs)
         .frame(maxWidth: .infinity)
-        .background(
-            RoundedRectangle(cornerRadius: HuchaGrid.cardRadius, style: .continuous)
-                .fill(Color.huchaTertiarySurface)
-        )
+        .huchaGlassInset(cornerRadius: HuchaGrid.cardRadius)
     }
 
     private var infoFooter: some View {
         VStack(alignment: .leading, spacing: HuchaGrid.xs) {
             Label("Cómo funciona la amortización", systemImage: "function")
-                .font(.footnote.weight(.semibold))
+                .font(HuchaType.body(.semibold))
                 .foregroundStyle(.secondary)
             Text("Cada cuota vinculada se reparte entre intereses del periodo (capital pendiente × interés anual ÷ 12) y amortización de capital. El capital pendiente y las cuotas restantes se recalculan solos con cada nueva cuota que entre por el banco.")
-                .font(.caption)
+                .font(HuchaType.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -252,10 +249,10 @@ struct LoanCard: View {
             HStack(alignment: .lastTextBaseline) {
                 VStack(alignment: .leading, spacing: HuchaGrid.micro) {
                     Text("Capital pendiente")
-                        .font(.caption)
+                        .font(HuchaType.caption)
                         .foregroundStyle(.secondary)
                     Text(HuchaFormat.currency(summary.effectiveOutstandingPrincipal, masked: isDiscreet))
-                        .font(.title2.weight(.bold))
+                        .font(HuchaType.title(.bold))
                         .monospacedDigit()
                         .foregroundStyle(summary.isPaidOff ? Color.huchaIncome : Color.primary)
                         .lineLimit(1)
@@ -264,10 +261,10 @@ struct LoanCard: View {
                 Spacer(minLength: HuchaGrid.xs)
                 VStack(alignment: .trailing, spacing: HuchaGrid.micro) {
                     Text("Capital inicial")
-                        .font(.caption2)
+                        .font(HuchaType.caption)
                         .foregroundStyle(.secondary)
                     Text(HuchaFormat.currency(summary.initialOutstandingPrincipal, masked: isDiscreet))
-                        .font(.caption.weight(.semibold))
+                        .font(HuchaType.caption(.semibold))
                         .monospacedDigit()
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
@@ -280,7 +277,7 @@ struct LoanCard: View {
 
             if loan.isAutoLinked {
                 Label("Dato expuesto por tu banco (PSD2). Se actualiza en cada sincronización.", systemImage: "building.columns.fill")
-                    .font(.caption)
+                    .font(HuchaType.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
@@ -311,14 +308,14 @@ struct LoanCard: View {
                 HStack(spacing: HuchaGrid.sm) {
                     Button(action: onPickPayments) {
                         Label("Vincular cuotas", systemImage: "link")
-                            .font(.caption.weight(.semibold))
+                            .font(HuchaType.caption(.semibold))
                     }
                     .buttonStyle(.bordered)
                     .controlSize(.small)
 
                     Button(action: onAutoLink) {
                         Label("Auto-vincular", systemImage: "wand.and.stars")
-                            .font(.caption.weight(.semibold))
+                            .font(HuchaType.caption(.semibold))
                     }
                     .buttonStyle(.bordered)
                     .controlSize(.small)
@@ -333,7 +330,7 @@ struct LoanCard: View {
     private var header: some View {
         HStack(alignment: .top, spacing: HuchaGrid.sm) {
             Image(systemName: Self.iconName(for: loan))
-                .font(.headline.weight(.semibold))
+                .font(HuchaType.title(.semibold))
                 .foregroundStyle(Color.huchaAccent)
                 .frame(width: 42, height: 42)
                 .background(
@@ -343,18 +340,18 @@ struct LoanCard: View {
 
             VStack(alignment: .leading, spacing: HuchaGrid.micro) {
                 Text(loan.name)
-                    .font(.headline)
+                    .font(HuchaType.title)
                     .lineLimit(2)
                 if loan.lender.isEmpty {
                     Text("Entidad sin indicar")
-                        .font(.caption)
+                        .font(HuchaType.caption)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
                 } else {
                     HStack(spacing: HuchaGrid.xs) {
                         BankLogoView(bankName: loan.lender, size: 20)
                         Text(loan.lender)
-                            .font(.caption)
+                            .font(HuchaType.caption)
                             .foregroundStyle(.secondary)
                             .lineLimit(1)
                     }
@@ -388,7 +385,7 @@ struct LoanCard: View {
                 }
             } label: {
                 Image(systemName: "ellipsis.circle")
-                    .font(.body)
+                    .font(HuchaType.body)
                     .foregroundStyle(.secondary)
                     .frame(width: 30, height: 30)
                     .contentShape(Rectangle())
@@ -399,7 +396,7 @@ struct LoanCard: View {
 
     private func tag(_ text: String, symbol: String, tint: Color) -> some View {
         Label(text, systemImage: symbol)
-            .font(.caption2.weight(.semibold))
+            .font(HuchaType.caption(.semibold))
             .foregroundStyle(tint)
             .padding(.horizontal, HuchaGrid.xs)
             .padding(.vertical, HuchaGrid.micro)
@@ -410,11 +407,11 @@ struct LoanCard: View {
         VStack(alignment: .leading, spacing: HuchaGrid.xs) {
             HStack(spacing: HuchaGrid.xs) {
                 Text(progressLine(summary))
-                    .font(.caption.weight(.medium))
+                    .font(HuchaType.caption(.medium))
                     .foregroundStyle(.secondary)
                 Spacer(minLength: HuchaGrid.micro)
                 Text("\(summary.progressPercent) %")
-                    .font(.caption.weight(.bold))
+                    .font(HuchaType.caption(.bold))
                     .monospacedDigit()
                     .foregroundStyle(summary.isPaidOff ? Color.huchaIncome : Color.huchaAccent)
             }
@@ -436,12 +433,12 @@ struct LoanCard: View {
     private func statChip(title: String, value: String, symbol: String) -> some View {
         VStack(alignment: .leading, spacing: HuchaGrid.micro) {
             Label(title, systemImage: symbol)
-                .font(.caption2.weight(.semibold))
+                .font(HuchaType.caption(.semibold))
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
             Text(value)
-                .font(.footnote.weight(.bold))
+                .font(HuchaType.body(.bold))
                 .monospacedDigit()
                 .lineLimit(1)
                 .minimumScaleFactor(0.65)
@@ -461,13 +458,13 @@ struct LoanCard: View {
         let totalPaid = installments.reduce(Decimal.zero) { $0 + $1.amount.absoluteValue }.roundedMoney()
         return HStack(spacing: HuchaGrid.xs) {
             Image(systemName: "link")
-                .font(.caption.weight(.semibold))
+                .font(HuchaType.caption(.semibold))
                 .foregroundStyle(Color.huchaAccent)
             VStack(alignment: .leading, spacing: HuchaGrid.micro) {
                 Text("\(count) \(count == 1 ? "cuota bancaria vinculada" : "cuotas bancarias vinculadas")")
-                    .font(.caption.weight(.semibold))
+                    .font(HuchaType.caption(.semibold))
                 Text("Última: \(last.map { HuchaFormat.dayMonthYear($0.bookingDate) } ?? "—") · Total pagado \(HuchaFormat.currency(totalPaid, masked: isDiscreet))")
-                    .font(.caption2)
+                    .font(HuchaType.caption)
                     .foregroundStyle(.secondary)
                     .monospacedDigit()
                     .lineLimit(2)
@@ -562,7 +559,7 @@ struct LoanEditorView: View {
                 if !isEditing {
                     Section {
                         Label("Al guardar se vincularán automáticamente las cuotas bancarias compatibles por importe, fechas y entidad. Después podrás ajustarlas a mano.", systemImage: "link")
-                            .font(.caption)
+                            .font(HuchaType.caption)
                             .foregroundStyle(.secondary)
                     }
                     .listRowBackground(Color.clear)
@@ -630,9 +627,9 @@ struct LoanPaymentPickerView: View {
                             .foregroundStyle(Color.huchaAccent)
                         VStack(alignment: .leading, spacing: HuchaGrid.micro) {
                             Text(loan.name)
-                                .font(.subheadline.weight(.semibold))
+                                .font(HuchaType.body(.semibold))
                             Text("\(loan.lender) · Cuota de referencia \(loan.monthlyPayment > 0 ? HuchaFormat.currency(loan.monthlyPayment) : "sin definir")")
-                                .font(.caption)
+                                .font(HuchaType.caption)
                                 .foregroundStyle(.secondary)
                         }
                         Spacer(minLength: 0)
@@ -655,7 +652,7 @@ struct LoanPaymentPickerView: View {
                 Section {
                     if candidates.isEmpty {
                         Text("No hay cuotas candidatas sin vincular. Prueba a ampliar la búsqueda o vincúlalas desde «Otros cargos recientes».")
-                            .font(.footnote)
+                            .font(HuchaType.body)
                             .foregroundStyle(.secondary)
                     } else {
                         ForEach(candidates, id: \.id) { transaction in
@@ -678,7 +675,7 @@ struct LoanPaymentPickerView: View {
                                     viewModel.infoMessage = "Cuota desvinculada. La amortización se ha recalculado."
                                 } label: {
                                     Image(systemName: "minus.circle.fill")
-                                        .font(.title3)
+                                        .font(HuchaType.title)
                                         .foregroundStyle(Color.huchaExpense)
                                 }
                                 .buttonStyle(.plain)
@@ -695,7 +692,7 @@ struct LoanPaymentPickerView: View {
                 Section {
                     if others.isEmpty {
                         Text(viewModel.paymentSearchText.isEmpty ? "No hay más cargos recientes sin vincular." : "Ningún otro cargo coincide con la búsqueda.")
-                            .font(.footnote)
+                            .font(HuchaType.body)
                             .foregroundStyle(.secondary)
                     } else {
                         ForEach(others, id: \.id) { transaction in
@@ -735,7 +732,7 @@ struct LoanPaymentPickerView: View {
                 }
             } label: {
                 Image(systemName: "plus.circle.fill")
-                    .font(.title3)
+                    .font(HuchaType.title)
                     .foregroundStyle(Color.huchaAccent)
             }
             .buttonStyle(.plain)

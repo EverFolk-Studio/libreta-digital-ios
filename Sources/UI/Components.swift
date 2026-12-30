@@ -67,23 +67,23 @@ struct TransactionRow: View {
 
             VStack(alignment: .leading, spacing: HuchaGrid.micro) {
                 Text(transaction.displayTitle)
-                    .font(.subheadline.weight(.semibold))
+                    .font(HuchaType.body(.semibold))
                     .foregroundStyle(.primary)
                     .lineLimit(1)
                 if showsContext {
                     Text(subtitle)
-                        .font(.caption)
+                        .font(HuchaType.caption)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
                 } else if !transaction.concept.isEmpty, transaction.concept != transaction.displayTitle {
                     Text(transaction.concept)
-                        .font(.caption)
+                        .font(HuchaType.caption)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
                 }
                 if transaction.isInternalTransfer {
                     Label("Traspaso interno", systemImage: "arrow.left.arrow.right")
-                        .font(.caption2.weight(.medium))
+                        .font(HuchaType.caption(.medium))
                         .foregroundStyle(.secondary)
                         .padding(.horizontal, HuchaGrid.xs)
                         .padding(.vertical, HuchaGrid.micro)
@@ -91,7 +91,7 @@ struct TransactionRow: View {
                 }
                 if transaction.isExcludedFromStats {
                     Label("Excluido", systemImage: "eye.slash")
-                        .font(.caption2.weight(.medium))
+                        .font(HuchaType.caption(.medium))
                         .foregroundStyle(.secondary)
                         .padding(.horizontal, HuchaGrid.xs)
                         .padding(.vertical, HuchaGrid.micro)
@@ -104,13 +104,13 @@ struct TransactionRow: View {
 
             VStack(alignment: .trailing, spacing: HuchaGrid.micro) {
                 Text(amountText)
-                    .font(.subheadline.weight(.semibold))
+                    .font(HuchaType.body(.semibold))
                     .monospacedDigit()
                     .foregroundStyle(amountColor)
                     .lineLimit(1)
                     .minimumScaleFactor(0.75)
                 Text(HuchaFormat.dayMonth(transaction.bookingDate))
-                    .font(.caption2)
+                    .font(HuchaType.caption)
                     .foregroundStyle(.secondary)
                     .monospacedDigit()
             }
@@ -136,10 +136,10 @@ struct EmptyStateView: View {
                 .frame(width: 64, height: 64)
                 .background(Circle().fill(Color.huchaAccent.opacity(0.12)))
             Text(title)
-                .font(.headline)
+                .font(HuchaType.title)
                 .multilineTextAlignment(.center)
             Text(message)
-                .font(.subheadline)
+                .font(HuchaType.body)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
         }
@@ -171,7 +171,7 @@ struct ConsentBadge: View {
 
     var body: some View {
         Label(status.badgeText, systemImage: symbol)
-            .font(.caption2.weight(.semibold))
+            .font(HuchaType.caption(.semibold))
             .labelStyle(.titleAndIcon)
             .foregroundStyle(tint)
             .padding(.horizontal, HuchaGrid.xs)
@@ -209,10 +209,10 @@ struct MessageBanner: View {
     var body: some View {
         HStack(alignment: .top, spacing: HuchaGrid.xs) {
             Image(systemName: style.symbol)
-                .font(.footnote.weight(.semibold))
+                .font(HuchaType.body(.semibold))
                 .foregroundStyle(style.tint)
             Text(text)
-                .font(.footnote)
+                .font(HuchaType.body)
                 .foregroundStyle(.primary)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
@@ -234,10 +234,10 @@ struct SectionHeader: View {
     var body: some View {
         VStack(alignment: .leading, spacing: HuchaGrid.micro) {
             Text(title)
-                .font(.headline)
+                .font(HuchaType.title)
             if let subtitle {
                 Text(subtitle)
-                    .font(.caption)
+                    .font(HuchaType.caption)
                     .foregroundStyle(.secondary)
             }
         }

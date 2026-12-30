@@ -58,7 +58,7 @@ struct HomeView: View {
                 .padding(.top, HuchaGrid.xs)
                 .padding(.bottom, HuchaGrid.lg)
             }
-            .background(Color.huchaBackground)
+            .huchaBackdrop()
             .navigationTitle("Inicio")
             .settingsToolbar(isShowingSettings: $isShowingSettings)
             .toolbar {
@@ -101,7 +101,7 @@ struct HomeView: View {
         return VStack(alignment: .leading, spacing: HuchaGrid.sm) {
             HStack(alignment: .center, spacing: HuchaGrid.sm) {
                 Text(HuchaFormat.currency(liquidity, masked: isDiscreet))
-                    .font(.system(size: 40, weight: .bold, design: .rounded))
+                    .font(HuchaType.hero)
                     .monospacedDigit()
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
@@ -114,7 +114,7 @@ struct HomeView: View {
                     }
                 } label: {
                     Image(systemName: isDiscreet ? "eye.slash.fill" : "eye.fill")
-                        .font(.body.weight(.semibold))
+                        .font(HuchaType.body(.semibold))
                         .foregroundStyle(Color.huchaAccent)
                         .frame(width: 40, height: 40)
                         .background(Circle().fill(Color.huchaAccent.opacity(0.12)))
@@ -125,7 +125,7 @@ struct HomeView: View {
             }
 
             Text("Liquidez total disponible")
-                .font(.subheadline.weight(.medium))
+                .font(HuchaType.body(.medium))
                 .foregroundStyle(.secondary)
 
             HStack(spacing: HuchaGrid.sm) {
@@ -135,12 +135,12 @@ struct HomeView: View {
                         .monospacedDigit()
                 }
             }
-            .font(.caption.weight(.medium))
+            .font(HuchaType.caption(.medium))
             .foregroundStyle(.secondary)
             .lineLimit(1)
             .minimumScaleFactor(0.8)
         }
-        .huchaCard(padding: HuchaGrid.md, cornerRadius: HuchaGrid.heroRadius)
+        .huchaCard(padding: HuchaGrid.md, cornerRadius: HuchaGrid.heroRadius, elevated: true)
     }
 
     // MARK: - Balance del mes
@@ -155,14 +155,14 @@ struct HomeView: View {
             )
             VStack(alignment: .leading, spacing: HuchaGrid.micro) {
                 Text(HuchaFormat.currency(summary.net, showSign: true, masked: isDiscreet))
-                    .font(.title2.weight(.bold))
+                    .font(HuchaType.title(.bold))
                     .monospacedDigit()
                     .foregroundStyle(summary.net >= 0 ? Color.huchaIncome : Color.huchaWarning)
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
                     .contentTransition(.numericText())
                 Text("Ahorro neto")
-                    .font(.caption.weight(.medium))
+                    .font(HuchaType.caption(.medium))
                     .foregroundStyle(.secondary)
             }
             HStack(spacing: HuchaGrid.xs) {
@@ -191,13 +191,13 @@ struct HomeView: View {
                         .lineLimit(2)
                         .minimumScaleFactor(0.85)
                 }
-                .font(.caption.weight(.medium))
+                .font(HuchaType.caption(.medium))
                 .accessibilityElement(children: .combine)
             }
             if !comparison.topCategories.isEmpty {
                 VStack(alignment: .leading, spacing: HuchaGrid.xs) {
                     Text("Dónde más has gastado")
-                        .font(.caption2.weight(.semibold))
+                        .font(HuchaType.caption(.semibold))
                         .foregroundStyle(.secondary)
                     HStack(spacing: HuchaGrid.xs) {
                         ForEach(comparison.topCategories.prefix(3)) { spend in
@@ -213,7 +213,7 @@ struct HomeView: View {
                     Text("Este mes ahorras el \(HuchaFormat.percent(summary.savingsRate)) de tus ingresos.")
                         .foregroundStyle(.secondary)
                 }
-                .font(.caption)
+                .font(HuchaType.caption)
             }
         }
         .huchaCard()
@@ -246,17 +246,17 @@ struct HomeView: View {
     private func topCategoryChip(_ spend: CategorySpend) -> some View {
         VStack(alignment: .leading, spacing: HuchaGrid.micro) {
             Text(HuchaFormat.currency(spend.amount, masked: isDiscreet))
-                .font(.caption.weight(.bold))
+                .font(HuchaType.caption(.bold))
                 .monospacedDigit()
                 .foregroundStyle(.primary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.65)
             HStack(spacing: HuchaGrid.micro) {
                 Image(systemName: spend.category.systemImage)
-                    .font(.caption2.weight(.semibold))
+                    .font(HuchaType.caption(.semibold))
                     .foregroundStyle(CategoryPalette.color(for: spend.category))
                 Text(spend.category.displayName)
-                    .font(.caption.weight(.medium))
+                    .font(HuchaType.caption(.medium))
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.65)
@@ -265,10 +265,7 @@ struct HomeView: View {
         .padding(.horizontal, HuchaGrid.xs)
         .padding(.vertical, HuchaGrid.xs)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            RoundedRectangle(cornerRadius: HuchaGrid.cardRadius, style: .continuous)
-                .fill(Color.huchaTertiarySurface)
-        )
+        .huchaGlassInset(cornerRadius: HuchaGrid.cardRadius)
         .accessibilityElement(children: .combine)
     }
 
@@ -282,17 +279,17 @@ struct HomeView: View {
     ) -> some View {
         VStack(alignment: .leading, spacing: HuchaGrid.micro) {
             Text(HuchaFormat.currency(amount, showSign: showSign, masked: masked))
-                .font(.subheadline.weight(.bold))
+                .font(HuchaType.body(.bold))
                 .monospacedDigit()
                 .foregroundStyle(.primary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
             HStack(spacing: HuchaGrid.micro) {
                 Image(systemName: symbol)
-                    .font(.caption.weight(.semibold))
+                    .font(HuchaType.caption(.semibold))
                     .foregroundStyle(tint)
                 Text(title)
-                    .font(.caption.weight(.medium))
+                    .font(HuchaType.caption(.medium))
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.75)
@@ -300,10 +297,7 @@ struct HomeView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(HuchaGrid.xs)
-        .background(
-            RoundedRectangle(cornerRadius: HuchaGrid.cardRadius, style: .continuous)
-                .fill(Color.huchaTertiarySurface)
-        )
+        .huchaGlassInset(cornerRadius: HuchaGrid.cardRadius)
         .accessibilityElement(children: .combine)
     }
 
@@ -342,23 +336,23 @@ struct HomeView: View {
         }()
         return HStack(alignment: .top, spacing: HuchaGrid.sm) {
             Image(systemName: alert.systemImage)
-                .font(.subheadline.weight(.semibold))
+                .font(HuchaType.body(.semibold))
                 .foregroundStyle(tint)
                 .frame(width: 32, height: 32)
                 .background(Circle().fill(tint.opacity(0.14)))
             VStack(alignment: .leading, spacing: HuchaGrid.micro) {
                 Text(alert.title)
-                    .font(.subheadline.weight(.semibold))
+                    .font(HuchaType.body(.semibold))
                     .foregroundStyle(.primary)
                 Text(alert.message)
-                    .font(.caption)
+                    .font(HuchaType.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
             if alert.kind != .subscriptionSoon {
                 Image(systemName: "chevron.right")
-                    .font(.caption.weight(.semibold))
+                    .font(HuchaType.caption(.semibold))
                     .foregroundStyle(.tertiary)
                     .padding(.top, HuchaGrid.xs)
             }
@@ -406,18 +400,18 @@ struct HomeView: View {
             BrandLogoView(merchant: bill.merchantName, category: bill.category, size: 32)
             VStack(alignment: .leading, spacing: HuchaGrid.micro) {
                 Text(bill.merchantName)
-                    .font(.subheadline.weight(.semibold))
+                    .font(HuchaType.body(.semibold))
                     .foregroundStyle(.primary)
                     .lineLimit(1)
                 Text("\(HuchaFormat.dayMonthYear(bill.expectedDate)) · \(HuchaFormat.upcomingLabel(bill.expectedDate)) · \(bill.cadence.displayName.lowercased())")
-                    .font(.caption)
+                    .font(HuchaType.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }
             Spacer(minLength: HuchaGrid.xs)
             Text(HuchaFormat.currency(bill.estimatedAmount, masked: isDiscreet))
-                .font(.subheadline.weight(.bold))
+                .font(HuchaType.body(.bold))
                 .monospacedDigit()
                 .lineLimit(1)
                 .minimumScaleFactor(0.75)
@@ -441,7 +435,7 @@ struct HomeView: View {
                     activateDemo()
                 } label: {
                     Label("Probar con datos demo", systemImage: "sparkles")
-                        .font(.subheadline.weight(.semibold))
+                        .font(HuchaType.body(.semibold))
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
@@ -451,7 +445,7 @@ struct HomeView: View {
                     isShowingSettings = true
                 } label: {
                     Label("Configurar Enable Banking", systemImage: "key.fill")
-                        .font(.subheadline.weight(.semibold))
+                        .font(HuchaType.body(.semibold))
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.bordered)
@@ -530,7 +524,7 @@ struct HomeView: View {
                     BankLogoView(bankName: bankName, size: 20)
                 }
                 Text(title)
-                    .font(.subheadline.weight(.semibold))
+                    .font(HuchaType.body(.semibold))
                     .foregroundStyle(isSelected ? Color.white : Color.primary)
                     .lineLimit(1)
             }
@@ -571,7 +565,7 @@ struct HomeView: View {
                             viewModel.showsAllRecent.toggle()
                         }
                     }
-                    .font(.footnote.weight(.semibold))
+                    .font(HuchaType.body(.semibold))
                     .buttonStyle(.borderless)
                 }
             }
@@ -605,7 +599,7 @@ struct HomeView: View {
                             Spacer()
                             Image(systemName: "chevron.right")
                         }
-                        .font(.footnote.weight(.semibold))
+                        .font(HuchaType.body(.semibold))
                         .foregroundStyle(Color.huchaAccent)
                         .padding(.top, HuchaGrid.sm)
                     }
@@ -634,15 +628,15 @@ struct HomeView: View {
                 HStack(alignment: .firstTextBaseline) {
                     VStack(alignment: .leading, spacing: HuchaGrid.micro) {
                         Text("Deuda pendiente")
-                            .font(.caption)
+                            .font(HuchaType.caption)
                             .foregroundStyle(.secondary)
                         Text(HuchaFormat.currency(total, masked: isDiscreet))
-                            .font(.title2.weight(.bold))
+                            .font(HuchaType.title(.bold))
                             .monospacedDigit()
                     }
                     Spacer()
                     Text("\(activeCount) \(activeCount == 1 ? "activo" : "activos")")
-                        .font(.caption.weight(.semibold))
+                        .font(HuchaType.caption(.semibold))
                         .foregroundStyle(.secondary)
                 }
                 if let next {
@@ -654,7 +648,7 @@ struct HomeView: View {
                             BankLogoView(bankName: next.loan.lender, size: 24)
                         }
                         Text("Próxima cuota: \(next.loan.name) · \(HuchaFormat.upcomingLabel(next.date)) · \(HuchaFormat.currency(next.amount, masked: isDiscreet))")
-                            .font(.caption)
+                            .font(HuchaType.caption)
                             .foregroundStyle(.secondary)
                             .monospacedDigit()
                             .fixedSize(horizontal: false, vertical: true)
@@ -668,7 +662,7 @@ struct HomeView: View {
                         Spacer()
                         Image(systemName: "chevron.right")
                     }
-                    .font(.subheadline.weight(.semibold))
+                    .font(HuchaType.body(.semibold))
                     .foregroundStyle(Color.huchaAccent)
                     .padding(.vertical, HuchaGrid.micro)
                     .contentShape(Rectangle())
@@ -727,7 +721,7 @@ struct HomeView: View {
         VStack(spacing: HuchaGrid.sm) {
             HStack {
                 Text("Alias personalizado para \(aliasEditorAccount?.displayName ?? "")")
-                    .font(.headline)
+                    .font(HuchaType.title)
                 Spacer()
             }
             TextField("Ej. Cuenta Nómina, Ahorro", text: $aliasEditorCustomAlias)

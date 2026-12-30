@@ -56,7 +56,7 @@ struct TransactionsView: View {
                                 Text(HuchaFormat.currency(section.total, showSign: true, masked: isDiscreet))
                                     .monospacedDigit()
                             }
-                            .font(.footnote.weight(.semibold))
+                            .font(HuchaType.body(.semibold))
                             .textCase(nil)
                         }
                     }
@@ -64,7 +64,7 @@ struct TransactionsView: View {
             }
             .listStyle(.insetGrouped)
             .scrollContentBackground(.hidden)
-            .background(Color.huchaBackground)
+            .huchaBackdrop()
             .navigationTitle("Movimientos")
             .searchable(
                 text: $viewModel.searchText,
@@ -114,7 +114,7 @@ struct TransactionsView: View {
             Image(systemName: viewModel.activeFilterCount > 0 ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle")
             if viewModel.activeFilterCount > 0 {
                 Text("\(viewModel.activeFilterCount)")
-                    .font(.system(size: 10, weight: .bold))
+                    .font(HuchaType.caption(.bold))
                     .foregroundStyle(.white)
                     .frame(minWidth: 15, minHeight: 15)
                     .background(Circle().fill(Color.huchaAccent))
@@ -130,13 +130,13 @@ struct TransactionsView: View {
             VStack(alignment: .leading, spacing: HuchaGrid.sm) {
                 HStack(alignment: .firstTextBaseline) {
                     Text("\(filtered.count) \(filtered.count == 1 ? "movimiento" : "movimientos")")
-                        .font(.subheadline.weight(.semibold))
+                        .font(HuchaType.body(.semibold))
                     Spacer()
                     if viewModel.hasActiveFilters {
                         Button("Limpiar filtros") {
                             withAnimation { viewModel.resetFilters() }
                         }
-                        .font(.caption.weight(.semibold))
+                        .font(HuchaType.caption(.semibold))
                         .buttonStyle(.borderless)
                     }
                 }
@@ -146,11 +146,11 @@ struct TransactionsView: View {
                 }
                 if viewModel.activeFilterCount > 0 {
                     Text("Filtros activos: \(viewModel.activeFilterCount). Los traspasos internos no suman en ingresos ni gastos.")
-                        .font(.caption)
+                        .font(HuchaType.caption)
                         .foregroundStyle(.secondary)
                 } else {
                     Text("Los traspasos internos entre tus cuentas se detectan y no inflan ingresos ni gastos.")
-                        .font(.caption)
+                        .font(HuchaType.caption)
                         .foregroundStyle(.secondary)
                 }
 
@@ -173,7 +173,7 @@ struct TransactionsView: View {
                             : "Recategorizar sin categoría" + (pending > 0 ? " (\(pending))" : ""),
                         systemImage: "wand.and.stars"
                     )
-                    .font(.caption.weight(.semibold))
+                    .font(HuchaType.caption(.semibold))
                     .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.bordered)
@@ -198,11 +198,11 @@ struct TransactionsView: View {
                 .fill(tint)
                 .frame(width: 8, height: 8)
             Text(title)
-                .font(.caption.weight(.medium))
+                .font(HuchaType.caption(.medium))
             .foregroundStyle(.secondary)
             Spacer(minLength: HuchaGrid.micro)
             Text(HuchaFormat.currency(amount, masked: isDiscreet))
-                .font(.caption.weight(.bold))
+                .font(HuchaType.caption(.bold))
                 .monospacedDigit()
                 .foregroundStyle(.primary)
                 .lineLimit(1)
@@ -386,7 +386,7 @@ struct TransactionDetailView: View {
                 .padding(.top, HuchaGrid.xs)
                 .padding(.bottom, HuchaGrid.lg)
             }
-            .background(Color.huchaBackground)
+            .huchaBackdrop()
             .navigationTitle("Detalle del movimiento")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -412,16 +412,16 @@ struct TransactionDetailView: View {
         VStack(spacing: HuchaGrid.sm) {
             CategoryBadge(category: transaction.category, isTransfer: transaction.isInternalTransfer, size: 56)
             Text(transaction.displayTitle)
-                .font(.title3.weight(.bold))
+                .font(HuchaType.title(.bold))
                 .multilineTextAlignment(.center)
             Text(HuchaFormat.currency(transaction.amount, currencyCode: transaction.currencyCode, showSign: true, masked: isDiscreet))
-                .font(.system(size: 32, weight: .bold, design: .rounded))
+                .font(HuchaType.hero)
                 .monospacedDigit()
                 .foregroundStyle(amountColor)
                 .minimumScaleFactor(0.6)
                 .lineLimit(1)
             Text(HuchaFormat.fullDate(transaction.bookingDate))
-                .font(.footnote)
+                .font(HuchaType.body)
                 .foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity)
@@ -475,11 +475,11 @@ struct TransactionDetailView: View {
     private func detailRow(label: String, value: String) -> some View {
         HStack(alignment: .top, spacing: HuchaGrid.sm) {
             Text(label)
-                .font(.footnote)
+                .font(HuchaType.body)
                 .foregroundStyle(.secondary)
                 .frame(width: 120, alignment: .leading)
             Text(value)
-                .font(.footnote.weight(.medium))
+                .font(HuchaType.body(.medium))
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .multilineTextAlignment(.leading)
                 .textSelection(.enabled)
@@ -506,10 +506,10 @@ struct TransactionDetailView: View {
         VStack(alignment: .leading, spacing: HuchaGrid.xs) {
             Toggle(isOn: isExcludedFromStatsBinding) {
                 Label("Excluir de estadísticas", systemImage: "eye.slash")
-                    .font(.subheadline.weight(.medium))
+                    .font(HuchaType.body(.medium))
             }
             Text("Útil para gastos compartidos o reembolsados por Bizum: no sumará en ingresos, gastos, presupuestos ni comparativas.")
-                .font(.caption)
+                .font(HuchaType.caption)
                 .foregroundStyle(.secondary)
         }
         .huchaCard()
@@ -542,9 +542,9 @@ struct TransactionDetailView: View {
             Toggle(isOn: $applyToMerchant) {
                 VStack(alignment: .leading, spacing: HuchaGrid.micro) {
                     Text("Aplicar siempre a este comercio")
-                        .font(.subheadline.weight(.medium))
+                        .font(HuchaType.body(.medium))
                     Text("Crea una regla local con «\(CategorizationEngine.merchantKey(for: transaction))» y recategoriza los movimientos pasados de este comercio.")
-                        .font(.caption)
+                        .font(HuchaType.caption)
                         .foregroundStyle(.secondary)
                 }
             }
@@ -557,17 +557,17 @@ struct TransactionDetailView: View {
                     if let brand = selectedBrand {
                         HStack(spacing: HuchaGrid.xs) {
                             Image(systemName: "circle.fill")
-                                .font(.system(size: 10))
+                                .font(HuchaType.caption)
                                 .foregroundColor(.primary)
                             Text(brand.displayName)
-                                .font(.subheadline.weight(.medium))
+                                .font(HuchaType.body(.medium))
                         }
                         .frame(width: 80, height: 30)
                         .background(Color.secondary.opacity(0.15))
                         .cornerRadius(6)
                     } else {
                         Text("Ninguna marca")
-                            .font(.subheadline)
+                            .font(HuchaType.body)
                             .foregroundStyle(.secondary)
                             .frame(width: 80, height: 30, alignment: .leading)
                     }
@@ -593,9 +593,9 @@ struct TransactionDetailView: View {
                 .padding(.vertical, HuchaGrid.micro)
 
                 Toggle("Aplicar siempre a este TPV / comercio", isOn: $applyToMerchant)
-                    .font(.subheadline.weight(.medium))
+                    .font(HuchaType.body(.medium))
                 Text("Guarda el alias y recategoriza automáticamente todos los movimientos pasados y futuros de este comercio.")
-                    .font(.caption2)
+                    .font(HuchaType.caption)
                     .foregroundStyle(.secondary)
             }
             .padding(.vertical, HuchaGrid.micro)
@@ -611,7 +611,7 @@ struct TransactionDetailView: View {
                 saveCategory()
             } label: {
                 Label("Guardar categoría", systemImage: "checkmark.circle.fill")
-                    .font(.subheadline.weight(.semibold))
+                    .font(HuchaType.body(.semibold))
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
@@ -620,7 +620,7 @@ struct TransactionDetailView: View {
 
             if transaction.isManualCategory {
                 Label("Este movimiento tiene categoría manual: las reglas automáticas no lo sobrescriben.", systemImage: "hand.tap.fill")
-                    .font(.caption)
+                    .font(HuchaType.caption)
                     .foregroundStyle(.secondary)
             }
         }

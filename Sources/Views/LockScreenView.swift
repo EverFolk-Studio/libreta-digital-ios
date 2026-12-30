@@ -9,6 +9,11 @@ struct LockScreenView: View {
     var body: some View {
         ZStack {
             Color.huchaBackground.ignoresSafeArea()
+            Image("WelcomeHero")
+                .resizable()
+                .scaledToFill()
+                .ignoresSafeArea()
+                .opacity(0.28)
             VStack(spacing: 18) {
                 Image(systemName: "lock.shield.fill")
                     .font(.system(size: 44, weight: .semibold))
@@ -18,9 +23,9 @@ struct LockScreenView: View {
 
                 VStack(spacing: 6) {
                     Text("Libreta Digital está bloqueada")
-                        .font(.title2.weight(.bold))
+                        .font(HuchaType.title(.bold))
                     Text("Usa \(appState.biometricService.biometryDisplayName) o el código de tu iPhone para ver tus finanzas.")
-                        .font(.subheadline)
+                        .font(HuchaType.body)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
                 }
@@ -41,7 +46,7 @@ struct LockScreenView: View {
                         }
                         Text(isAuthenticating ? "Comprobando…" : "Desbloquear con \(appState.biometricService.biometryDisplayName)")
                     }
-                    .font(.headline)
+                    .font(HuchaType.title)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 6)
                 }
@@ -51,6 +56,7 @@ struct LockScreenView: View {
             }
             .padding(28)
             .frame(maxWidth: 420)
+            .huchaGlassInset(cornerRadius: HuchaGrid.heroRadius)
         }
         .task {
             await unlock()

@@ -30,6 +30,7 @@
 		45946E76032F0C5392E5EDF7 /* Transaction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71040A3A7A83A82CF5BB8956 /* Transaction.swift */; };
 		46A62C44082C60D1F2800867 /* HuchaWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 73D114FEDC36D8D940CA08AA /* HuchaWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		482BC29B6CA5F49E94557230 /* CategoryRule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 489C5C8CA04B5B8C55F4DEDF /* CategoryRule.swift */; };
+		4D1DCCB111FC041BF93C0690 /* WelcomeHeroView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278A7FDEB2FF4BF78F599E04 /* WelcomeHeroView.swift */; };
 		4E3EDA981CDAA1636089A4F3 /* BillForecastEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1558B878ABC0139F040CAA5 /* BillForecastEngine.swift */; };
 		5087A666D03D495971779336 /* BackgroundRefreshScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 952364306862535713F461C3 /* BackgroundRefreshScheduler.swift */; };
 		5FA77C069B06350F02EBCD90 /* BankLogoCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35042957970221758C7FDD61 /* BankLogoCatalog.swift */; };
@@ -140,6 +141,7 @@
 		21233919A485EC74C56FE627 /* CategorizationEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategorizationEngineTests.swift; sourceTree = "<group>"; };
 		215F0130E63F6C140E3A6E9D /* EnableBankingParsingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnableBankingParsingTests.swift; sourceTree = "<group>"; };
 		263C4779F26551524857D556 /* DemoDataSeeder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoDataSeeder.swift; sourceTree = "<group>"; };
+		278A7FDEB2FF4BF78F599E04 /* WelcomeHeroView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeHeroView.swift; sourceTree = "<group>"; };
 		2D9FD8D8566357919A4040B4 /* BankAccount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BankAccount.swift; sourceTree = "<group>"; };
 		2E7556A9F4B6AC7C8BB6C4C5 /* LoanTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoanTests.swift; sourceTree = "<group>"; };
 		35042957970221758C7FDD61 /* BankLogoCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BankLogoCatalog.swift; sourceTree = "<group>"; };
@@ -265,6 +267,7 @@
 				AC3EA4AF59C25416643F23F8 /* RootView.swift */,
 				083EBB1601AF4525E5F1319C /* SettingsView.swift */,
 				77A2936C77E83BB8E912FDA6 /* TransactionsView.swift */,
+				278A7FDEB2FF4BF78F599E04 /* WelcomeHeroView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -581,6 +584,7 @@
 				6F1E86C10167370880515B91 /* TransactionsView.swift in Sources */,
 				39C497BE6B771737FBA016D1 /* TransactionsViewModel.swift in Sources */,
 				AEFDACCA053A20942E2807F1 /* WalletBankCard.swift in Sources */,
+				4D1DCCB111FC041BF93C0690 /* WelcomeHeroView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -666,7 +670,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 25;
+				CURRENT_PROJECT_VERSION = 26;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_NS_ASSERTIONS = NO;
@@ -782,7 +786,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 25;
+				CURRENT_PROJECT_VERSION = 26;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;

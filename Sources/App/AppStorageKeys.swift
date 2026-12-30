@@ -10,6 +10,7 @@ enum AppStorageKeys {
     static let enableAICategorization = "libretadigital.settings.enableAICategorization"
     static let notificationsEnabled = "libretadigital.settings.notificationsEnabled"
     static let autoBackupEnabled = "libretadigital.settings.autoBackupEnabled"
+    static let nightAmbientEnabled = "isNightAmbientEnabled"
     static let lastAutoBackupDate = "libretadigital.backup.lastAutoDate"
     static let pendingSyncFromShortcut = "libretadigital.shortcut.pendingSync"
 }
